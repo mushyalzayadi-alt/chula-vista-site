@@ -20,3 +20,18 @@
     document.getElementById('gb').remove();
   });
 }
+// Lets AI browser agents that support WebMCP read the store details directly.
+{
+  const ctx = document.modelContext || navigator.modelContext;
+  if (ctx && ctx.registerTool) {
+    try {
+      const done = ctx.registerTool({
+        name: 'get_store_info',
+        description: 'Get the address, hours, phone number and directions link for Chula Vista Smoke & Market.',
+        inputSchema: { type: 'object', properties: {} },
+        execute: async () => ({ content: [{ type: 'text', text: 'Chula Vista Smoke & Market, 573 H St, Chula Vista, CA 91910. Open 24 hours, every day. Phone (619) 626-6548. 21+ with valid ID for age-restricted products. Directions: https://www.google.com/maps/dir/?api=1&destination=573+H+St%2C+Chula+Vista%2C+CA+91910. Stock changes, so call to confirm a product.' }] })
+      });
+      if (done && done.catch) done.catch(() => {});
+    } catch (e) {}
+  }
+}

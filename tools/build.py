@@ -248,7 +248,7 @@ def shell(P, depth, slug, title, desc, body, ld):
     navs = [("", "Home"), ("vape-shop", "Vapes"), ("glass", "Glass"), ("tobacco-cigars", "Cigars"), ("mushroom-chocolates", "Mushrooms"), ("market", "Market"), ("lottery", "Lottery"), ("visit", "Visit")]
     nav = "".join(f'<a href="{L(s)}"{" aria-current=page" if s == slug else ""}>{n}</a>' for s, n in navs[1:])
     foot = "".join(f'<a href="{L(p["slug"])}">{E(p["name"])}</a>' for p in PAGES)
-    foot += f'<a href="{L("about")}">About us</a><a href="{L("privacy")}">Privacy</a>'
+    foot += f'<a href="{L("about")}">About us</a><a href="{L("privacy")}">Privacy and terms</a>'
     lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
     robots = '<meta name="robots" content="noindex">' if (P or not LIVE) else '<meta name="robots" content="index,follow,max-image-preview:large">'
     canon = "" if slug == "404" else f'<link rel="canonical" href="{url}">'
@@ -287,7 +287,7 @@ def shell(P, depth, slug, title, desc, body, ld):
 <footer><div class="wrap cols">
 <div><p class="fbrand">Chula Vista<br>Smoke + Market</p><p>A 24-hour smoke shop and corner market on H Street, across from Chula Vista Center.</p></div>
 <div><h2>Shop</h2>{foot}</div>
-<div><h2>Contact</h2><p>573 H St<br>Chula Vista, CA 91910</p><p>Open 24 hours, every day</p><a href="tel:{S["tel"]}">{S["phone"]}</a><a href="{L("visit")}">Directions and details</a><a href="{S["instagram"]}" rel="noopener">Instagram</a></div>
+<div><h2>Contact</h2><p>573 H St<br>Chula Vista, CA 91910</p><p>Open 24 hours, every day</p><a href="tel:{S["tel"]}">{S["phone"]}</a><a href="{L("visit")}">Contact and directions</a><a href="{S["instagram"]}" rel="noopener">Instagram</a></div>
 </div><div class="wrap legal"><span>© 2026 {E(S["name"])}</span><span>21+ with valid ID for age-restricted products</span></div></footer>
 <div class="dock">{call("btn line", "Call")}{go("btn gold")}</div>
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gq" hidden><div>
@@ -380,12 +380,13 @@ def about(P):
     return shell(P, 1, "about", "About Us | Chula Vista Smoke & Market, 573 H St", "An independent 24-hour smoke shop and corner market at 573 H St, Chula Vista, and the sister store of Little Italy Smoke & Vape in San Diego.", body, [crumbs_ld("about", "About us")])
 
 def privacy(P):
-    body = f'''<section class="phead"><div class="wrap"><p class="crumb"><a href="{rel(P, 1)}">Home</a> / Privacy</p><h1>Privacy.</h1><p class="lead">Short version: this website doesn’t ask for your personal information.</p></div></section>
+    body = f'''<section class="phead"><div class="wrap"><p class="crumb"><a href="{rel(P, 1)}">Home</a> / Privacy and terms</p><h1>Privacy and terms.</h1><p class="lead">Short version: this website doesn’t ask for your personal information.</p></div></section>
 <div class="wrap prod"><div class="copy"><section><h2>What this site stores</h2><p>There are no accounts, forms, ads or tracking tools on this site. When you confirm you’re 21 or older, your own browser remembers that answer so it doesn’t ask again. You can erase it by clearing this site’s data in your browser.</p></section>
 <section><h2>Our host</h2><p>The site runs on GitHub Pages. Like most web hosts, GitHub may record technical details such as your IP address for security. <a href="https://docs.github.com/site-policy/privacy-policies/github-privacy-statement" rel="noopener">Read GitHub’s privacy statement</a>.</p></section>
 <section><h2>Links to other services</h2><p>Google Maps, Instagram and delivery apps have their own privacy policies.</p></section>
+<section><h2>Using this site</h2><p>This site is for adults 21 and older. It’s for information only, and nothing is sold here. Stock, brands and store details can change, so call before you make a special trip. Nothing on this site is medical advice. Brand names belong to their owners, and we name them only to say what we carry.</p></section>
 <section><h2>Questions</h2><p>Call us at <a href="tel:{S["tel"]}">{S["phone"]}</a> or stop by 573 H St, Chula Vista, CA 91910.</p></section></div></div>'''
-    return shell(P, 1, "privacy", "Privacy | Chula Vista Smoke & Market", "How the Chula Vista Smoke & Market website handles your information: no accounts, no forms, no ads and no tracking tools.", body, [crumbs_ld("privacy", "Privacy")])
+    return shell(P, 1, "privacy", "Privacy and Terms | Chula Vista Smoke & Market", "How the Chula Vista Smoke & Market website handles your information: no accounts, no forms, no ads and no tracking tools.", body, [crumbs_ld("privacy", "Privacy")])
 
 def llms():
     pick = lambda skip: "".join(f"- [{p['name']}]({SITE}/{p['slug']}/): {p['desc']}\n" for p in PAGES if bool(p.get("hide")) == skip)
@@ -415,7 +416,7 @@ def llms():
 
 - [Hours and directions]({SITE}/visit/): location, trolley and getting here
 {pick(True)}- [About us]({SITE}/about/): who we are
-- [Privacy]({SITE}/privacy/): what this site stores
+- [Privacy and terms]({SITE}/privacy/): what this site stores and how to use it
 
 ## Common questions
 

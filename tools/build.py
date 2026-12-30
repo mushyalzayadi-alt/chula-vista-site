@@ -52,6 +52,23 @@ PAGES = [
   faqs=[("Which vape brands do you carry?", "Geekvape, Vaporesso, SMOK, Uwell (Caliburn), Voopoo, Lost Vape and Aspire, including pods and coils. Call to check an exact model."),
         ("Can I order vapes online?", "No. Every sale is in person at 573 H St, with ID."),
         ("Can you tell me if a device is in stock?", "Yes. Call (619) 626-6548 at any hour and tell us the brand and model.")]),
+ dict(slug="market", name="24-hour convenience store", icon="drink", tile="Cold drinks, iced coffee, chips, candy and groceries, day or night.",
+  title="24-Hour Convenience Store in Chula Vista | Snacks & Drinks",
+  desc="Cold drinks, iced coffee, energy drinks, chips, candy and groceries, 24/7 at 573 H St, Chula Vista. A corner market that never closes, by the mall.",
+  h1="A 24-hour convenience store on H Street.",
+  intro="Think of your usual corner store, with full coolers, a snack aisle and a smoke shop under the same roof. No alcohol, no closing time.",
+  sections=[
+   ("What's in the coolers", ["Sodas and bottled water", "Energy drinks and sports drinks", "Iced coffee, bottled and canned", "Juice and tea"]),
+   ("What's in the aisles", ["Chips and salty snacks", "Candy, gum and chocolate", "International candy", "Grocery basics and everyday essentials"]),
+   ("One stop instead of two", "Need a lighter and a cold drink? Papers and something sweet? You don't have to hit the gas station and then the smoke shop. It's all on one receipt, and you can add a Scratcher at the counter."),
+   ("Middle of the night, early morning", "Night shift, early shift, long drive home or just hungry at 3 am. We're across from Chula Vista Center, and the lights are on every hour of every day."),
+   ("Don't want to get up?", "Snacks, drinks and essentials are on DoorDash and Uber Eats. Check either app to see if we reach you."),
+  ],
+  faqs=[("Is there a convenience store open 24 hours in Chula Vista?", "Yes. Chula Vista Smoke & Market at 573 H St is open 24 hours a day, every day, with cold drinks, snacks, candy and groceries."),
+        ("Where can I get snacks late at night in Chula Vista?", "Walk in any time at 573 H St, across from Chula Vista Center, or look for us on DoorDash and Uber Eats."),
+        ("Do you sell beer or alcohol?", "No. We don't sell alcohol. We have sodas, energy drinks, iced coffee, juice and water."),
+        ("Do I have to be 21 to buy snacks?", "The 21+ ID rule is for tobacco, vapes and other age-restricted products. Snacks and drinks aren't age-restricted."),
+        ("Do you have international candy?", "Yes. The selection changes, so call (619) 626-6548 if you're after something specific.")]),
  dict(slug="tobacco-cigars", name="Tobacco & cigars", icon="cigar", brands=["Cohiba","Montecristo","Romeo y Julieta","Partagás","Macanudo","Oliva","My Father","Nub","Rocky Patel","Gurkha"], brands2=["Marlboro","Parliament","American Spirit","Capri"], tile="Premium cigars from the humidor, plus cigarettes.",
   title="Cigars & Tobacco in Chula Vista, Open 24/7 | 573 H St",
   desc="Cohiba, Montecristo, Oliva and more from our humidor, plus cigarettes and rolling tobacco. 573 H St, Chula Vista, open 24 hours. 21+ with ID.",
@@ -112,20 +129,6 @@ PAGES = [
    ("Check before you come", "This shelf changes. Call and we'll read you what's on it."),
   ],
   faqs=[("Can you recommend CBD for a medical problem?", "No. That's a question for a doctor or pharmacist. We can show you what's on the label."),]),
- dict(slug="market", name="24-hour market", icon="drink", tile="Iced coffee, cold drinks, international candy and groceries.",
-  title="24-Hour Market & Convenience Store in Chula Vista | 573 H St",
-  desc="Snacks, iced coffee, cold drinks, groceries, international candy and California Lottery at 573 H St, Chula Vista. Open 24 hours, by the mall.",
-  h1="A 24-hour market on H Street.",
-  intro="We're the market half of Smoke & Market too. Chips, candy and cold drinks, at any hour.",
-  sections=[
-   ("What we carry", ["Iced coffee, bottled and canned", "Sodas, water and energy drinks", "Chips and quick bites", "Candy, including international candy", "Grocery basics and everyday essentials"]),
-   ("The candy shelf", "We stock international candy along with the usual bars and bags. It changes, so if you find one you love, grab it while it’s here."),
-   ("After a late one", "We're on H Street by Chula Vista Center, so it's an easy stop after a movie, a late shift or a night at the bayfront."),
-  ],
-  faqs=[("Are you really open all night?", "Yes. 24 hours, every day of the week."),
-        ("Do you deliver?", "Snacks, drinks and everyday essentials are on DoorDash and Uber Eats. Check either app to see what reaches your address."),
-        ("Do you have international candy?", "Yes. The selection changes, so call if you're after something specific.")]),
-
  dict(slug="mushroom-chocolates", name="Mushroom chocolates", icon="shroom", tile="Rize and Kali Kaps, on the shelf at every hour.",
   brands=["Rize","Kali Kaps"],
   title="Mushroom Chocolates in Chula Vista | Open 24/7 on H Street",
@@ -236,6 +239,7 @@ PAGES = [
 HOME_FAQ = [
  ("Is there a smoke shop open 24 hours in Chula Vista?", "Yes. Chula Vista Smoke & Market is open 24 hours a day, every day, at 573 H St, Chula Vista, CA 91910."),
  ("Is there a smoke shop near the border or National City?", "Yes. We’re a short drive north of the San Ysidro crossing on I-5 and just south of National City. Take the H Street exit. The Blue Line trolley also stops at H Street."),
+ ("Is there a 24-hour convenience store in Chula Vista?", "That’s us too. We carry cold drinks, iced coffee, energy drinks, chips, candy and groceries around the clock. We don’t sell alcohol."),
  ("Where exactly are you?", "On H Street, across from the Chula Vista Center mall. The H Street trolley station on the Blue Line is on the same street, at 745 H St."),
  ("Can I call to check if you have something?", "Please do. Call (619) 626-6548 at any hour. Shelves change often, and we'd rather check than have you drive over for nothing."),
  ("Do I need ID?", "Yes. You must be 21 or older with a valid ID for tobacco, vapes and other age-restricted products."),
@@ -256,9 +260,9 @@ def asset(preview, depth, f):
     return "../" * depth + "assets/" + f
 
 def store_ld():
-    return {"@context": "https://schema.org", "@type": "Store", "@id": SITE + "/#store", "name": S["name"], "url": SITE + "/",
+    return {"@context": "https://schema.org", "@type": ["Store", "ConvenienceStore"], "@id": SITE + "/#store", "name": S["name"], "url": SITE + "/",
       "image": SITE + "/assets/share.jpg", "logo": SITE + "/assets/logo-512.png", "telephone": S["tel"],
-      "description": "24-hour smoke shop and corner market on H Street in Chula Vista, California.",
+      "description": "24-hour smoke shop and convenience store on H Street in Chula Vista, California, with vapes, glass, cigars, snacks, cold drinks and groceries. No alcohol sold.",
       "address": {"@type": "PostalAddress", "streetAddress": S["street"], "addressLocality": S["city"], "addressRegion": S["state"], "postalCode": S["zip"], "addressCountry": "US"},
       "geo": {"@type": "GeoCoordinates", "latitude": S["lat"], "longitude": S["lng"]},
       "openingHoursSpecification": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "00:00", "closes": "23:59"},
@@ -287,7 +291,7 @@ def shell(P, depth, slug, title, desc, body, ld):
     url = SITE + ("/" + slug + "/" if slug else "/")
     a = lambda f: asset(P, depth, f)
     L = lambda s="": rel(P, depth, s)
-    navs = [("", "Home"), ("vape-shop", "Vapes"), ("glass", "Glass"), ("tobacco-cigars", "Cigars"), ("mushroom-chocolates", "Mushrooms"), ("market", "Market"), ("lottery", "Lottery"), ("visit", "Visit")]
+    navs = [("", "Home"), ("market", "24/7 Market"), ("vape-shop", "Vapes"), ("glass", "Glass"), ("tobacco-cigars", "Cigars"), ("mushroom-chocolates", "Mushrooms"), ("lottery", "Lottery"), ("visit", "Visit")]
     nav = "".join(f'<a href="{L(s)}"{" aria-current=page" if s == slug else ""}>{n}</a>' for s, n in navs[1:])
     foot = "".join(f'<a href="{L(p["slug"])}">{E(p["name"])}</a>' for p in PAGES if not p.get("hide"))
     area = "".join(f'<a href="{L(p["slug"])}">{E(p["name"])}</a>' for p in PAGES if p.get("hide")) + f'<a href="{L("es")}" lang="es" hreflang="es">Español</a>'
@@ -362,14 +366,16 @@ def home(P):
     feat = "".join(f'<a href="{rel(P, 0, s)}"><b>{t}</b><span>{d}</span>{icon("arrow")}</a>' for s, t, d in [
         ("glass", "Glass & rigs", "See it, hold it, then decide"), ("mushroom-chocolates", "Mushroom chocolates", "Rize and Kali Kaps"), ("mushroom-gummies", "Mushroom gummies", "Road Trip and Rize"), ("vape-shop", "Vapes", "Geekvape, Vaporesso, SMOK"), ("tobacco-cigars", "Humidor cigars", "Cohiba to Rocky Patel")])
     body = f'''<section class="hero"><div class="wrap">
-<div><p class="kick">Chula Vista, CA</p><h1>Chula Vista’s 24-hour <em>smoke shop.</em></h1>
-<p class="lead">Vapes, glass, humidor cigars and mushroom chocolates, plus iced coffee, snacks, groceries and your lotto. We’re at 573 H St, across from the mall, and we never close.</p>
+<div><p class="kick">Chula Vista, CA</p><h1>Chula Vista’s 24-hour smoke shop <em>and market.</em></h1>
+<p class="lead">Vapes, glass and humidor cigars on one side. Cold drinks, iced coffee, snacks, candy and groceries on the other. We’re at 573 H St, across from the mall, and we never close.</p>
 <p class="row"><a class="btn solid" href="{rel(P, 0, "visit")}">Plan your stop {icon("arrow", 16)}</a>{call("btn line")}</p>
 <p class="proof"><a href="{S["maps"]}" rel="noopener"><b>5.0</b> on Google from 109 reviews</a></p></div>
 <div class="plate"><img src="{a("store.webp")}" width="1000" height="1200" alt="Inside Chula Vista Smoke and Market: glass on top of the display cases, vape shelves and a snack aisle under hexagon lights" fetchpriority="high"><p>573 H St. Open 24/7.</p></div>
 </div></section>
 <div class="strip" aria-hidden="true"><div>{strip}{strip}</div></div>
 <section class="wrap feat"><div><p class="kick">Counter highlights</p><h2>What people come in for.</h2><p>The shelves that get asked about most.</p></div><div class="list">{feat}</div></section>
+<section class="mkt"><div class="wrap"><div><p class="kick">The market side</p><h2>Hungry at 3 am? So is everybody.</h2><p class="lead">We’re a full convenience store too, minus the alcohol. Grab a cold drink, chips, something sweet or the groceries you forgot, at any hour.</p><p class="row"><a class="btn solid" href="{rel(P, 0, "market")}">See the market {icon("arrow", 16)}</a></p></div>
+<ul>{"".join(f"<li>{x}</li>" for x in ["Cold sodas and water", "Energy drinks", "Iced coffee", "Chips and snacks", "International candy", "Groceries", "Lotto and Scratchers", "DoorDash and Uber Eats"])}</ul></div></section>
 <section class="band" id="shop"><div class="wrap"><div class="head"><div><p class="kick">All categories</p><h2>Everything you actually came for.</h2></div><p>Shelves change, so call if you need something specific.</p></div><div class="tiles">{tiles(P, 0)}</div></div></section>
 <section class="wrap story"><div class="seal"><img src="{a("logo-800.webp")}" width="800" height="800" alt="" loading="lazy"></div><div><p class="kick">The neighborhood promise</p><h2>Straight answers. Useful shelves. A quick stop.</h2>
 <p>We built Chula Vista Smoke &amp; Market to be the kind of place we wanted in our own neighborhood. No scavenger hunts and no vague answers about what’s in stock.</p>
@@ -380,8 +386,8 @@ def home(P):
 <section class="band rev"><div class="wrap"><div class="head"><div><p class="kick">5.0 on Google</p><h2>What customers say.</h2></div><p><a href="{S["maps"]}" rel="noopener">Read all our Google reviews</a></p></div><div class="quotes"><blockquote>“Clean and welcoming shop with great selection right across the street from the mall.”<cite>J Cuts, Google review</cite></blockquote><blockquote>“Great place, great prices open late what more could u want?”<cite>Jesse L., Google review</cite></blockquote><blockquote>“Good prices. Good inventory too.”<cite>Savannah R., Google review</cite></blockquote></div></div></section>
 <section class="wrap" id="visit"><div class="mid"><p class="kick">Plan your stop</p><h2>Close by is the point.</h2></div>{visit_cards()}</section>
 <section class="wrap faq"><div><p class="kick">Good to know</p><h2>Quick answers.</h2></div><div>{faq_html(HOME_FAQ)}</div></section>'''
-    return shell(P, 0, "", "24-Hour Smoke Shop in Chula Vista | Chula Vista Smoke & Market",
-        "Chula Vista's 24-hour smoke shop at 573 H St, across from the mall. Cigars, vapes, glass, hookah, papers, snacks and drinks. Call (619) 626-6548.", body, [store_ld(), {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": S["name"], "publisher": {"@id": SITE + "/#store"}, "inLanguage": "en-US"}, faq_ld(HOME_FAQ)])
+    return shell(P, 0, "", "24-Hour Smoke Shop & Convenience Store | Chula Vista, CA",
+        "Open 24/7 at 573 H St, Chula Vista: smoke shop and convenience store with vapes, glass, cigars, snacks, cold drinks and groceries. (619) 626-6548.", body, [store_ld(), {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": S["name"], "publisher": {"@id": SITE + "/#store"}, "inLanguage": "en-US"}, faq_ld(HOME_FAQ)])
 
 def crumbs_ld(slug, name):
     return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -441,7 +447,7 @@ def llms():
     qa = "".join(f"### {q}\n\n{a}\n\n" for q, a in HOME_FAQ)
     return f"""# {S['name']}
 
-> 24-hour smoke shop, vape shop and corner market at 573 H St, Chula Vista, CA 91910, across from Chula Vista Center. Open 24 hours a day, 7 days a week. Phone: {S['phone']}.
+> 24-hour smoke shop, vape shop and convenience store (no alcohol) at 573 H St, Chula Vista, CA 91910, across from Chula Vista Center. Open 24 hours a day, 7 days a week. Phone: {S['phone']}.
 
 ## Key facts
 
@@ -471,14 +477,16 @@ def llms():
 
 def espanol(P):
     faq = [("¿Hay una tienda para fumadores abierta las 24 horas en Chula Vista?", "Sí. Chula Vista Smoke & Market está en 573 H St, Chula Vista, y abre las 24 horas, todos los días."),
+      ("¿Hay un mini súper abierto las 24 horas en Chula Vista?", "Sí. Tenemos bebidas frías, botanas, dulces, café frío y abarrotes las 24 horas en 573 H St. No vendemos alcohol."),
       ("¿Cómo llego desde la frontera de San Ysidro?", "En auto, toma la I-5 norte hasta la salida de H Street y sigue al este hasta el 573. En trolley, toma la Blue Line hasta la estación H Street."),
       ("¿Puedo llevar un vape a México?", "No. México prohíbe ingresar vapeadores y cigarros electrónicos, y te pueden multar. Déjalo en casa."),
       ("¿Necesito identificación?", "Sí. Debes tener 21 años o más y una identificación oficial vigente, como un pasaporte o una licencia, para comprar tabaco, vapes y otros productos con restricción de edad.")]
-    items = [("vape-shop", "Vapes", "Geekvape, Vaporesso, SMOK, Uwell y Voopoo, con pods y resistencias."), ("tobacco-cigars", "Puros y cigarros", "Puros de humidor: Cohiba, Montecristo, Romeo y Julieta y más."), ("glass", "Pipas y bongs", "Pipas de vidrio, bongs, dab rigs y repuestos."), ("rolling-papers", "Papel para enrolar", "RAW, OCB, Elements y Zig-Zag, charolas y grinders."), ("hookah", "Hookah", "Hookahs, carbón, mangueras y tabaco."), ("mushroom-chocolates", "Chocolates de hongos", "Rize y Kali Kaps."), ("mushroom-gummies", "Gomitas de hongos", "Road Trip y Rize."), ("market", "Mini súper 24 horas", "Café frío, bebidas, botanas, dulces y abarrotes."), ("lottery", "Lotería de California", "Scratchers, Powerball y Mega Millions. 18+.")]
+    items = [("vape-shop", "Vapes", "Geekvape, Vaporesso, SMOK, Uwell y Voopoo, con pods y resistencias."), ("tobacco-cigars", "Puros y cigarros", "Puros de humidor: Cohiba, Montecristo, Romeo y Julieta y más."), ("glass", "Pipas y bongs", "Pipas de vidrio, bongs, dab rigs y repuestos."), ("rolling-papers", "Papel para enrolar", "RAW, OCB, Elements y Zig-Zag, charolas y grinders."), ("hookah", "Hookah", "Hookahs, carbón, mangueras y tabaco."), ("mushroom-chocolates", "Chocolates de hongos", "Rize y Kali Kaps."), ("mushroom-gummies", "Gomitas de hongos", "Road Trip y Rize."), ("market", "Mini súper 24 horas", "Refrescos, bebidas energéticas, café frío, botanas, dulces y abarrotes."), ("lottery", "Lotería de California", "Scratchers, Powerball y Mega Millions. 18+.")]
     t = "".join(f'<a class="tile" href="{rel(P, 1, u)}"><h3>{n}</h3><p>{d}</p><span class="more">Ver en inglés {icon("arrow", 14)}</span></a>' for u, n, d in items)
     body = f'''<section class="phead"><div class="wrap"><h1>Smoke shop abierta 24 horas en Chula Vista.</h1><p class="lead">Vapes, puros, pipas, hookah y un mini súper en 573 H St, frente al centro comercial Chula Vista Center. Nunca cerramos.</p><p class="row">{call("btn solid", "Llamar " + S["phone"])}{go("btn line", "Cómo llegar")}</p></div></section>
 <section class="wrap flush"><h2 class="sm">Qué vendemos</h2><div class="tiles">{t}</div></section>
-<div class="wrap prod wide"><div class="copy"><section><h2>Si vienes de Tijuana</h2><p>Desde la garita de San Ysidro, toma la I-5 norte y sal en H Street. Con poco tráfico son de 10 a 15 minutos. Si cruzas a pie, la Blue Line del trolley sale junto a la frontera y llega a la estación H Street. Desde Otay, toma la 905 oeste, luego la I-805 norte y sal en H Street.</p></section>
+<div class="wrap prod wide"><div class="copy"><section><h2>Mini súper abierto toda la noche</h2><p>También somos tu tienda de conveniencia: refrescos fríos, bebidas energéticas, café frío, papitas, dulces y abarrotes a cualquier hora. No vendemos alcohol. También estamos en DoorDash y Uber Eats.</p></section>
+<section><h2>Si vienes de Tijuana</h2><p>Desde la garita de San Ysidro, toma la I-5 norte y sal en H Street. Con poco tráfico son de 10 a 15 minutos. Si cruzas a pie, la Blue Line del trolley sale junto a la frontera y llega a la estación H Street. Desde Otay, toma la 905 oeste, luego la I-805 norte y sal en H Street.</p></section>
 <section><h2>Si vas para México</h2><p>No lleves tu vape. México prohíbe ingresar vapeadores, y te lo pueden quitar y multarte. El tabaco también tiene límites en la aduana, así que revisa las reglas antes de cruzar.</p></section>
 <section><h2>Horario y dirección</h2><p>Abierto las 24 horas, todos los días. 573 H St, Chula Vista, CA 91910. Teléfono: <a href="tel:{S["tel"]}">{S["phone"]}</a>.</p></section>
 <section><h2>Solo mayores de 21</h2><p>Pedimos identificación oficial vigente para tabaco, vapes y otros productos con restricción de edad.</p></section></div></div>

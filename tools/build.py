@@ -1,0 +1,396 @@
+#!/usr/bin/env python3
+"""Builds chulavistasmoke.com.  Run: python3 build.py
+Writes dist/ (upload this to the host) and preview/ (same site, links that work offline).
+Change store details in STORE, page text in PAGES, then run it again."""
+import html, json, pathlib, shutil
+
+ROOT = pathlib.Path(__file__).parent
+SITE = "https://chulavistasmoke.com"
+LIVE = False   # set True once the domain points here, so Google may list the site
+STORE = dict(
+    name="Chula Vista Smoke & Market", street="573 H St", city="Chula Vista", state="CA", zip="91910",
+    phone="(619) 626-6548", tel="+16196266548", lat=32.6315173, lng=-117.0885072,
+    maps="https://maps.google.com/maps?cid=1851282774109377065",
+    directions="https://www.google.com/maps/dir/?api=1&destination=573+H+St%2C+Chula+Vista%2C+CA+91910",
+    instagram="https://www.instagram.com/chulavistasmokemarket/",
+)
+S = STORE
+E = html.escape
+
+ICON = {
+    "phone": '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>',
+    "nav": '<circle cx="12" cy="12" r="10"/><path d="m16 8-2.5 5.5L8 16l2.500-5.500z"/>',
+    "arrow": '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    "vape": '<rect x="8" y="9" width="8" height="13" rx="2"/><path d="M10 9V5a2 2 0 0 1 4 0v4M12 14v3"/>',
+    "cigar": '<path d="M2 14h16v4H2zM21 14v4M6 14v4M18 10c0-2-2-2-2-4s1-2 1-3M21.500 10c0-2-1.500-2.500-1.500-4"/>',
+    "glass": '<path d="M9 2h6M10 2v7l-5 9a3 3 0 0 0 2.600 4h8.800a3 3 0 0 0 2.600-4l-5-9V2M7 16h10"/>',
+    "hookah": '<path d="M12 2v10M9 4h6M8 22h8M9 12h6l2 6a3 3 0 0 1-3 4h-4a3 3 0 0 1-3-4zM14 8c5 0 7 2 7 6v4"/>',
+    "leaf": '<path d="M11 20A7 7 0 0 1 9.800 6.100C15.500 5 17 4.500 19 2c1 2 2 4.200 2 8 0 5.500-4.800 10-10 10zM2 21c0-3 1.900-5.400 5.100-6"/>',
+    "paper": '<path d="M4 7l12-4 4 12-12 4zM8 19l-3 1-4-12 3-1"/>',
+    "drink": '<path d="M6 8h12l-1.500 13h-9zM5 5h14v3H5zM13 5l2-4"/>',
+    "shroom": '<path d="M3 12a9 9 0 0 1 18 0c0 1.500-4 2-9 2s-9-.5-9-2zM10 14l-1 7h6l-1-7M8 8h.01M13 7h.01M16 10h.01"/>',
+    "honey": '<path d="M12 2l8 5v10l-8 5-8-5V7zM12 8l4 2.500v4L12 17l-4-2.500v-4z"/>',
+    "ticket": '<path d="M3 7h18v4a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4zM14 7v11"/>',
+    "id": '<rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M5 16c.5-1.500 5.500-1.500 6 0M14 10h5M14 14h4"/>',
+}
+def icon(n, s=18):
+    return f'<svg width="{s}" height="{s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICON[n]}</svg>'
+
+# slug, nav name, icon, tile text, title, description, h1, intro, sections[(heading, paragraphs|list)], faqs
+PAGES = [
+ dict(slug="vape-shop", name="Vapes", icon="vape", img=("vapes","SMOK, Vaporesso and Geekvape boxes in the vape case at Chula Vista Smoke & Market"), brands=["Geekvape","Vaporesso","SMOK","Uwell (Caliburn)","Voopoo","Lost Vape","Aspire"], tile="Geekvape, Vaporesso, SMOK and more, with pods and coils.",
+  title="Vape Shop in Chula Vista, Open 24 Hours | 573 H St",
+  desc="Geekvape, Vaporesso, SMOK, Uwell and Voopoo devices, pods and coils at 573 H St, Chula Vista. Open 24 hours. Call (619) 626-6548. 21+ with ID.",
+  h1="Vape shop in Chula Vista, open all night.",
+  intro="Dead battery at 2 am, or a coil that finally gave up. We keep devices and the small parts that keep them working, and the counter never closes.",
+  sections=[
+   ("What we carry", ["Vape kits and pod systems", "Disposable devices", "E-liquid", "Replacement pods and coils", "Batteries and chargers"]),
+   ("Not sure which part fits?", "Bring the device, or the old pod or coil, with you. Most trouble comes down to the wrong coil for the device or a battery that no longer holds a charge, and both are easier to sort out with the thing in hand."),
+   ("Before you drive over", "Brands and models change often. Call the counter and we'll look at the shelf while you're on the phone."),
+  ],
+  faqs=[("Which vape brands do you carry?", "Geekvape, Vaporesso, SMOK, Uwell (Caliburn), Voopoo, Lost Vape and Aspire, including pods and coils. Call to check an exact model."),
+        ("Can I order vapes online?", "No. Every sale is in person at 573 H St, with ID."),
+        ("Can you tell me if a device is in stock?", "Yes. Call (619) 626-6548 at any hour and tell us the brand and model.")]),
+ dict(slug="tobacco-cigars", name="Tobacco & cigars", icon="cigar", brands=["Cohiba","Montecristo","Romeo y Julieta","Partagás","Macanudo","Oliva","My Father","Nub","Rocky Patel","Gurkha"], brands2=["Marlboro","Parliament","American Spirit","Capri"], tile="Premium cigars from the humidor, plus cigarettes.",
+  title="Cigars & Tobacco in Chula Vista, Open 24/7 | 573 H St",
+  desc="Cohiba, Montecristo, Oliva and more from our humidor, plus cigarettes and rolling tobacco. 573 H St, Chula Vista, open 24 hours. 21+ with ID.",
+  h1="Cigars and tobacco on H Street.",
+  intro="One cigar for tonight, or the pouch of rolling tobacco you ran out of. Come in, point at it, and get on with your evening.",
+  sections=[
+   ("What we carry", ["Premium cigars from our humidor, sold as singles", "Cigarettes from the major brands", "Cigarillos", "Pipe tobacco", "Rolling tobacco", "Lighters and torches"]),
+   ("Picking a cigar", "Size is the simplest place to start: a shorter, thinner cigar is a shorter smoke. Then tell us whether you like it mild or full. If you already have a favorite, give us the name and we'll check for it or something close."),
+   ("Keeping it fresh", "Cigars dry out in open air. If you aren't smoking it the same day, keep it sealed and out of the sun, and don't leave it in a hot car."),
+  ],
+  faqs=[("Do you have a humidor?", "Yes. Our premium cigars are kept in a humidor so they don’t dry out."),
+        ("Do you sell single cigars?", "Yes. You don't need to buy a box."),
+        ("How old do I have to be?", "21 or older, with a valid ID. We check at the counter.")]),
+ dict(slug="glass", name="Glass & rigs", icon="glass", img=("glass","Beakers and zong water pipes above a case of grinders and trays at the Chula Vista shop"), tile="Hand pipes, water pipes, dab rigs and spare parts.",
+  title="Glass Pipes, Bongs & Dab Rigs in Chula Vista | Open 24 Hours",
+  desc="Hand pipes, water pipes, bongs, dab rigs and replacement glass in Chula Vista. See it in person at 573 H St, open 24 hours. 21+.",
+  h1="Glass pipes, bongs and dab rigs you can see in person.",
+  intro="Photos hide thin glass and wobbly bases. Pick a piece up here, check the weight, and decide with it in your hand.",
+  sections=[
+   ("What we carry", ["Hand pipes", "Water pipes and bongs", "Dab rigs", "Replacement pieces", "Grinders and trays"]),
+   ("Replacing a bowl or downstem", "Joints come in a few sizes, most often 10, 14 and 18 mm, and they're either male or female. The easy way to get it right is to bring the broken part or the whole piece. A photo with a coin next to the joint helps too."),
+   ("What to look for", "Check that the base sits flat, the joint feels snug without forcing it, and the glass is even around the neck. A beaker base is harder to tip over than a straight tube."),
+  ],
+  faqs=[("Do you sell replacement pieces?", "Yes. Bring the old part so we can check the joint size against what’s here."),
+        ("Can I look before I buy?", "Yes. Ask and we'll take a piece out of the case.")]),
+ dict(slug="hookah", name="Hookah", icon="hookah", tile="Hookahs, coals, hoses, bowls and shisha.",
+  title="Hookah Supplies in Chula Vista, Open Late | 573 H St",
+  desc="Hookahs, coals, hoses, bowls and shisha in Chula Vista. Open 24 hours at 573 H St for the coals you forgot. 21+ with valid ID.",
+  h1="Hookah supplies, even after midnight.",
+  intro="The coals always run out when everyone has just sat down. We're open.",
+  sections=[
+   ("What we carry", ["Complete hookahs", "Coals", "Hoses", "Bowls and accessories", "Shisha"]),
+   ("Quick-light or natural coals?", "Quick-light coals start with a lighter and are ready in a couple of minutes. Natural coconut coals need a burner and about ten minutes, but burn longer with less taste of their own."),
+   ("Use it safely", "Burning coals give off carbon monoxide. Use a hookah outdoors or somewhere with real airflow, never in a closed room or a car, and let used coals go fully cold in something that won't burn."),
+  ],
+  faqs=[("Do you sell just the coals?", "Yes, and hoses and bowls on their own too."),
+        ("Are you a hookah lounge?", "No. We sell the supplies to take with you.")]),
+ dict(slug="rolling-papers", name="Papers, cones & wraps", icon="paper", img=("papers","Grinders, RAW rolling trays, lighters and ashtrays in the display case"), brands=["RAW","OCB","Elements","Zig-Zag"], tile="RAW, OCB, Elements and Zig-Zag, plus trays and grinders.",
+  title="Rolling Papers, Cones & Grinders in Chula Vista | Open 24 Hours",
+  desc="RAW, OCB, Elements and Zig-Zag papers and cones, plus trays, grinders and storage at 573 H St, Chula Vista. Open 24 hours. 21+ with ID.",
+  h1="Rolling papers, cones and everything on the tray.",
+  intro="The small stuff you only notice when it's gone. In and out in a couple of minutes.",
+  sections=[
+   ("What we carry", ["Rolling papers", "Empty cones", "Wraps", "Trays, grinders and storage", "Lighters"]),
+   ("Which size do I need?", "1¼ is the everyday size. King size is longer and holds more. If you'd rather not roll, empty cones come already shaped, so you just fill and twist."),
+   ("Hemp, rice or wood pulp?", "Hemp has a little texture and grips well, so it's the easy one to learn on. Rice is thinner and burns slowly. Wood pulp is the classic and the simplest to handle."),
+  ],
+  faqs=[("Are the cones empty?", "Yes. They're empty paper cones, ready to fill."),
+        ("Do you sell grinders?", "Yes, along with trays and storage.")]),
+ dict(slug="cbd", name="CBD", icon="leaf", tile="Read the label in person, then decide.",
+  title="CBD in Chula Vista, Open 24 Hours | Chula Vista Smoke & Market",
+  desc="CBD at 573 H St, Chula Vista. Read the label in person and ask questions at the counter, 24 hours a day. 21+ with valid ID.",
+  h1="CBD in Chula Vista, with time to read the label.",
+  intro="Pick up the package, turn it over, and ask us anything that isn't clear.",
+  sections=[
+   ("What to check on any CBD label", ["How much CBD is in the whole package, and in one serving", "The full ingredient list", "A batch or lot number", "A link or QR code to an outside lab result"]),
+   ("What we won't tell you", "We won't promise that CBD treats or cures anything. If you take medication, are pregnant or have a health condition, ask your doctor or pharmacist first."),
+   ("Check before you come", "This shelf changes. Call and we'll read you what's on it."),
+  ],
+  faqs=[("Can you recommend CBD for a medical problem?", "No. That's a question for a doctor or pharmacist. We can show you what's on the label."),]),
+ dict(slug="market", name="24-hour market", icon="drink", tile="Iced coffee, cold drinks, international candy and groceries.",
+  title="24-Hour Market & Convenience Store in Chula Vista | 573 H St",
+  desc="Snacks, iced coffee, cold drinks, groceries, international candy and California Lottery at 573 H St, Chula Vista. Open 24 hours, by the mall.",
+  h1="A 24-hour market on H Street.",
+  intro="We're the market half of Smoke & Market too. Chips, candy and cold drinks, at any hour.",
+  sections=[
+   ("What we carry", ["Iced coffee, bottled and canned", "Sodas, water and energy drinks", "Chips and quick bites", "Candy, including international candy", "Grocery basics and everyday essentials"]),
+   ("The candy shelf", "We stock international candy along with the usual bars and bags. It changes, so if you find one you love, grab it while it’s here."),
+   ("After a late one", "We're on H Street by Chula Vista Center, so it's an easy stop after a movie, a late shift or a night at the bayfront."),
+  ],
+  faqs=[("Are you really open all night?", "Yes. 24 hours, every day of the week."),
+        ("Do you deliver?", "Snacks, drinks and everyday essentials are on DoorDash and Uber Eats. Check either app to see what reaches your address."),
+        ("Do you have international candy?", "Yes. The selection changes, so call if you're after something specific.")]),
+
+ dict(slug="mushroom-chocolates", name="Mushroom chocolates", icon="shroom", tile="Rize and Kali Kaps, on the shelf at every hour.",
+  brands=["Rize","Kali Kaps"],
+  title="Mushroom Chocolates in Chula Vista | Open 24/7 on H Street",
+  desc="Rize and Kali Kaps mushroom chocolates at 573 H St, Chula Vista. Open 24 hours. Call (619) 626-6548 to check today's flavors. 21+ with ID.",
+  h1="Mushroom chocolates in Chula Vista.",
+  intro="We carry Rize bars and Kali Kaps on H Street, and you can walk in for them at noon or at 4 am. Call first if you're after one flavor.",
+  sections=[
+   ("What we carry", ["Rize mushroom chocolate bars", "Kali Kaps mushroom chocolate", "Mushroom gummies from Rize and Road Trip"]),
+   ("Flavors and sizes", "These sell through and come back in different flavors, so a list here would be wrong by next week. Call (619) 626-6548 and we'll read you what's on the shelf right now."),
+   ("Read the package first", "Mushroom products vary a lot from brand to brand. Check the ingredient list and the serving size before you buy, don't drive after eating one, and don't mix it with alcohol. Skip it if you're pregnant, and ask a doctor or pharmacist if you take medication. Keep it well away from kids and pets, because it looks like ordinary candy."),
+  ],
+  faqs=[("Where can I buy mushroom chocolates in Chula Vista?", "At Chula Vista Smoke & Market, 573 H St, across from Chula Vista Center. We're open 24 hours a day."),
+        ("Do you carry Rize bars?", "Yes. Flavors rotate, so call to check today's."),
+        ("Do I need ID?", "Yes. You must be 21 or older with a valid ID.")]),
+ dict(slug="mushroom-gummies", name="Mushroom gummies", icon="shroom", tile="Road Trip and Rize, in sealed, labeled pouches.",
+  brands=["Road Trip","Rize"],
+  title="Road Trip & Rize Mushroom Gummies in Chula Vista | Open 24/7",
+  desc="Road Trip and Rize mushroom gummies at 573 H St, Chula Vista, open 24 hours. Call (619) 626-6548 for today's flavors. 21+ with valid ID.",
+  h1="Road Trip and Rize mushroom gummies.",
+  intro="Both brands, one counter, open all night. Ask what came in this week.",
+  sections=[
+   ("What we carry", ["Road Trip mushroom gummies", "Rize mushroom gummies", "Mushroom chocolates from Rize and Kali Kaps"]),
+   ("Gummies or chocolate?", "Mostly a matter of taste. Gummies are already in separate pieces and hold up better in a warm car. A chocolate bar has to be broken along its squares."),
+   ("Read the package first", "Check the ingredients and the serving size on the pouch before you buy. Don't drive after eating one or mix it with alcohol. Skip it if you're pregnant, and ask a doctor or pharmacist if you take medication. Store it where kids and pets can't reach it."),
+  ],
+  faqs=[("Do you have Road Trip gummies in stock?", "We carry them, and flavors rotate. Call (619) 626-6548 and we'll check before you drive over."),
+        ("Can I get mushroom gummies late at night?", "Yes. We're open 24 hours, every day."),
+        ("Do I need ID?", "Yes. You must be 21 or older with a valid ID.")]),
+ dict(slug="honey-packs", name="Honey packs", icon="honey", tile="Singles and multipacks at the counter.",
+  title="Honey Packs in Chula Vista, Open 24 Hours | 573 H St",
+  desc="Honey packs in singles and multipacks at 573 H St, Chula Vista. Open 24 hours. Important safety information before you buy. 21+ with valid ID.",
+  h1="Honey packs in Chula Vista.",
+  intro="Singles and multipacks at the counter, 24 hours a day. Please read the safety note below before you buy any brand, from us or anyone else.",
+  sections=[
+   ("What we carry", ["Single packs", "Multipacks"]),
+   ("Important safety information", "The FDA has found prescription erectile dysfunction drugs, sildenafil and tadalafil, in some honey products that didn't list them on the label. With nitrates, such as nitroglycerin for chest pain, those drugs can drop your blood pressure to a dangerous level. If you take nitrates, blood pressure medicine or have a heart condition, don't use honey packs without asking your doctor or pharmacist."),
+   ("If something feels wrong", "For chest pain, fainting or an erection lasting more than four hours, call 911 or go to an emergency room. Tell them you took a honey pack, and bring the wrapper."),
+  ],
+  faqs=[("Which brands do you have?", "It changes. Call (619) 626-6548 and we'll tell you what's at the counter."),
+        ("Do I need ID?", "Yes. You must be 21 or older with a valid ID.")]),
+ dict(slug="lottery", name="California Lottery", icon="ticket", tile="Scratchers, draw games and ticket checks.",
+  title="California Lottery in Chula Vista: Scratchers & Powerball",
+  desc="Scratchers, Powerball, Mega Millions and ticket checks at 573 H St, Chula Vista. Store open 24 hours. Must be 18+ to play. Play responsibly.",
+  h1="California Lottery on H Street.",
+  intro="Scratchers with your snacks, or tonight's draw on the way home.",
+  sections=[
+   ("What we carry", ["Scratchers", "Powerball and Mega Millions", "Other California draw games", "Ticket checks at the counter"]),
+   ("When you can play", "Scratchers are here whenever we are, which is always. Draw game tickets follow the California Lottery's own sales hours, so don't leave it to the last minute before a draw."),
+   ("Play responsibly", "You must be 18 or older to play. If it has stopped being fun, call 1-800-GAMBLER for free, confidential help."),
+  ],
+  faqs=[("Can you check my ticket?", "Yes. Bring it to the counter."),
+        ("Can I buy Scratchers late at night?", "Yes. The store is open 24 hours.")]),
+ dict(slug="near-gaylord-pacific", name="Near Gaylord Pacific", icon="nav", hide=True, tile="",
+  title="24-Hour Smoke Shop Near Gaylord Pacific, Chula Vista",
+  desc="Staying at the Chula Vista bayfront? We're a 24-hour smoke shop and market at 573 H St with vapes, cigars, snacks and drinks. (619) 626-6548.",
+  h1="Staying at the bayfront? We're open.",
+  intro="Hotel shops close and minibars add up. Our smoke shop and market on H Street is open whenever your conference, concert or pool day ends.",
+  sections=[
+   ("What guests usually need", ["Vape pods, batteries and chargers", "Cigars, cigarettes and lighters", "Iced coffee, water and energy drinks", "Snacks and the groceries you didn't pack"]),
+   ("Getting here", "From the marina, head inland to H Street and keep going until you reach number 573, across from Chula Vista Center. Set your map or rideshare to 573 H St, Chula Vista, CA 91910."),
+   ("Visiting from out of town", "A passport or an out-of-state driver's license works as ID for anyone 21 or older. Check your hotel's smoking and vaping rules before you light up."),
+  ],
+  faqs=[("Is there a smoke shop near Gaylord Pacific open 24 hours?", "Yes. Chula Vista Smoke & Market at 573 H St never closes."),
+        ("Do you deliver?", "Snacks, drinks and essentials are on DoorDash and Uber Eats.")]),
+]
+
+HOME_FAQ = [
+ ("Is there a smoke shop open 24 hours in Chula Vista?", "Yes. Chula Vista Smoke & Market is open 24 hours a day, every day, at 573 H St, Chula Vista, CA 91910."),
+ ("Where exactly are you?", "On H Street, across from the Chula Vista Center mall. The H Street trolley station on the Blue Line is on the same street, at 745 H St."),
+ ("Can I call to check if you have something?", "Please do. Call (619) 626-6548 at any hour. Shelves change often, and we'd rather check than have you drive over for nothing."),
+ ("Do I need ID?", "Yes. You must be 21 or older with a valid ID for tobacco, vapes and other age-restricted products."),
+ ("Do you deliver?", "Snacks, drinks and everyday essentials are on DoorDash and Uber Eats. Check either app for your address."),
+ ("Do you sell lottery tickets?", "Yes. We have California Lottery Scratchers and draw games, and we can check your tickets."),
+]
+
+CSS = (ROOT / "style.css")
+
+def rel(preview, depth, slug=""):
+    """link to a page"""
+    if preview:
+        up = "../" * depth
+        return f"{up}{slug + '/' if slug else ''}index.html"
+    return ("../" * depth + (slug + "/" if slug else "")) or "./"
+
+def asset(preview, depth, f):
+    return "../" * depth + "assets/" + f
+
+def store_ld():
+    return {"@context": "https://schema.org", "@type": "Store", "@id": SITE + "/#store", "name": S["name"], "url": SITE + "/",
+      "image": SITE + "/assets/share.jpg", "logo": SITE + "/assets/logo-512.png", "telephone": S["tel"],
+      "description": "24-hour smoke shop and corner market on H Street in Chula Vista, California.",
+      "address": {"@type": "PostalAddress", "streetAddress": S["street"], "addressLocality": S["city"], "addressRegion": S["state"], "postalCode": S["zip"], "addressCountry": "US"},
+      "geo": {"@type": "GeoCoordinates", "latitude": S["lat"], "longitude": S["lng"]},
+      "openingHoursSpecification": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "00:00", "closes": "23:59"},
+      "hasMap": S["maps"], "sameAs": [S["instagram"], S["maps"]]}
+
+def faq_html(items):
+    return "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in items)
+
+def call(cls="btn line", text=None):
+    return f'<a class="{cls}" href="tel:{S["tel"]}">{icon("phone")}<span>{text or "Call " + S["phone"]}</span></a>'
+
+def go(cls="btn gold", text="Directions"):
+    return f'<a class="{cls}" href="{E(S["directions"])}" rel="noopener">{icon("nav")}<span>{text}</span></a>'
+
+def shell(P, depth, slug, title, desc, body, ld):
+    url = SITE + ("/" + slug + "/" if slug else "/")
+    a = lambda f: asset(P, depth, f)
+    L = lambda s="": rel(P, depth, s)
+    navs = [("", "Home"), ("vape-shop", "Vapes"), ("glass", "Glass"), ("tobacco-cigars", "Cigars"), ("mushroom-chocolates", "Mushrooms"), ("market", "Market"), ("lottery", "Lottery"), ("visit", "Visit")]
+    nav = "".join(f'<a href="{L(s)}"{" aria-current=page" if s == slug else ""}>{n}</a>' for s, n in navs[1:])
+    foot = "".join(f'<a href="{L(p["slug"])}">{E(p["name"])}</a>' for p in PAGES)
+    foot += f'<a href="{L("about")}">About us</a>'
+    lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
+    robots = '<meta name="robots" content="noindex">' if (P or not LIVE) else '<meta name="robots" content="index,follow,max-image-preview:large">'
+    canon = "" if slug == "404" else f'<link rel="canonical" href="{url}">'
+    search = '<meta name="claude:search" content="Preview of a new website for a 24-hour smoke shop and corner market in Chula Vista. Dark purple design with pages for each product category, a visit page, and call and directions buttons.">' if P and not slug else ""
+    return f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{E(title)}</title>{search}
+<meta name="description" content="{E(desc)}">
+{robots}
+{canon}
+<meta property="og:type" content="website"><meta property="og:site_name" content="{E(S["name"])}">
+<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
+<meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/assets/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#09050d">
+<link rel="icon" href="{a("icon-192.png")}"><link rel="apple-touch-icon" href="{a("icon-192.png")}">
+<link rel="preload" href="{a("bricolage.woff2")}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{a("style.css")}">
+{lds}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<p class="bar">Open 24 hours <i></i> 573 H St, Chula Vista <i></i> 21+ only</p>
+<header class="top"><div class="wrap">
+<a class="brand" href="{L()}"><img src="{a("logo-192.webp")}" width="72" height="72" alt=""><span><b>Chula Vista</b><small>Smoke + Market</small></span></a>
+<nav aria-label="Main">{nav}</nav>
+<div class="acts">{call("btn line sm")}{go("btn gold sm")}</div>
+</div></header>
+<main id="main">
+{body}
+</main>
+<footer><div class="wrap cols">
+<div><p class="fbrand">Chula Vista<br>Smoke + Market</p><p>A 24-hour smoke shop and corner market on H Street, across from Chula Vista Center.</p></div>
+<div><h2>Shop</h2>{foot}</div>
+<div><h2>Visit</h2><p>573 H St<br>Chula Vista, CA 91910</p><p>Open 24 hours, every day</p><a href="tel:{S["tel"]}">{S["phone"]}</a><a href="{L("visit")}">Directions and details</a><a href="{S["instagram"]}" rel="noopener">Instagram</a></div>
+</div><div class="wrap legal"><span>© 2026 {E(S["name"])}</span><span>21+ with valid ID for age-restricted products</span></div></footer>
+<div class="dock">{call("btn line", "Call")}{go("btn gold")}</div>
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gq" hidden><div>
+<img src="{a("logo-192.webp")}" width="132" height="132" alt="">
+<p class="gq" id="gq">Are you 21 or older?</p>
+<p id="gt">We sell tobacco and related products. You must be of legal age to enter this site.</p>
+<p class="gb" id="gb"><button class="btn solid" id="gy" type="button">Yes, I am 21+</button><button class="btn line" id="gn" type="button">No</button></p>
+</div></div>
+<script src="{a("site.js")}" defer></script>
+</body></html>'''
+
+def tiles(P, depth, skip=None):
+    return "".join(f'<a class="tile" href="{rel(P, depth, p["slug"])}"><span class="ic">{icon(p["icon"], 22)}</span><h3>{E(p["name"])}</h3><p>{E(p["tile"])}</p><span class="more">Explore {icon("arrow", 14)}</span></a>'
+                   for p in PAGES if p["slug"] != skip and not p.get("hide"))
+
+def visit_cards():
+    return f'''<div class="visit"><div class="spot"><h3>573 H St</h3><p class="big">Chula Vista, CA 91910</p><p>Across from Chula Vista Center</p>
+<dl><div><dt>Every day</dt><dd>Open 24 hours</dd></div><div><dt>Phone</dt><dd><a href="tel:{S["tel"]}">{S["phone"]}</a></dd></div></dl>
+<p class="row">{go("btn solid", "Get directions")}{call("btn line", "Call the shop")}</p></div>
+<div class="side"><div class="card">{icon("id", 26)}<h3>Bring a valid ID.</h3><p>Age-restricted products are for guests 21 and older. We check ID at the counter.</p></div>
+<div class="card">{icon("phone", 26)}<h3>Call ahead.</h3><p>After a certain cigar or device? Someone is at the counter at every hour, so call and we'll check the shelf.</p></div></div></div>'''
+
+def home(P):
+    a = lambda f: asset(P, 0, f)
+    words = ["Cigars", "Vapes", "Glass", "Hookah", "Papers", "Mushrooms", "Iced coffee", "Snacks", "International candy", "Lotto", "Groceries"]
+    strip = "".join(f"<span>{w}</span>" for w in words)
+    feat = "".join(f'<a href="{rel(P, 0, s)}"><b>{t}</b><span>{d}</span>{icon("arrow")}</a>' for s, t, d in [
+        ("glass", "Glass & rigs", "See it, hold it, then decide"), ("mushroom-chocolates", "Mushroom chocolates", "Rize and Kali Kaps"), ("mushroom-gummies", "Mushroom gummies", "Road Trip and Rize"), ("vape-shop", "Vapes", "Geekvape, Vaporesso, SMOK"), ("tobacco-cigars", "Humidor cigars", "Cohiba to Rocky Patel")])
+    body = f'''<section class="hero"><div class="wrap">
+<div><p class="kick">Chula Vista, CA</p><h1>Chula Vista’s 24-hour <em>smoke shop.</em></h1>
+<p class="lead">Vapes, glass, humidor cigars and mushroom chocolates, plus iced coffee, snacks, groceries and your lotto. We’re at 573 H St, across from the mall, and we never close.</p>
+<p class="row"><a class="btn solid" href="{rel(P, 0, "visit")}">Plan your stop {icon("arrow", 16)}</a>{call("btn line")}</p>
+<p class="proof"><a href="{S["maps"]}" rel="noopener"><b>5.0</b> on Google from 109 reviews</a></p></div>
+<div class="plate"><img src="{a("store.webp")}" width="1000" height="1200" alt="Inside Chula Vista Smoke and Market: glass on top of the display cases, vape shelves and a snack aisle under hexagon lights" fetchpriority="high"><p>573 H St. Open 24/7.</p></div>
+</div></section>
+<div class="strip" aria-hidden="true"><div>{strip}{strip}</div></div>
+<section class="wrap feat"><div><p class="kick">Counter highlights</p><h2>What people come in for.</h2><p>The shelves that get asked about most.</p></div><div class="list">{feat}</div></section>
+<section class="band" id="shop"><div class="wrap"><div class="head"><div><p class="kick">All categories</p><h2>Everything you actually came for.</h2></div><p>Shelves change, so call if you need something specific.</p></div><div class="tiles">{tiles(P, 0)}</div></div></section>
+<section class="wrap story"><div class="seal"><img src="{a("logo-800.webp")}" width="800" height="800" alt="" loading="lazy"></div><div><p class="kick">The neighborhood promise</p><h2>Straight answers. Useful shelves. A quick stop.</h2>
+<p>We built Chula Vista Smoke &amp; Market to be the kind of place we wanted in our own neighborhood. No scavenger hunts and no vague answers about what’s in stock.</p>
+<p>Looking for one good cigar, a replacement bowl or a midnight snack? We’ll help you find it and get you back on your way.</p>
+<ul class="stats"><li><b>24/7</b>Open all day, all night</li><li><b>21+</b>ID required</li><li><b>Local</b>Independent shop</li></ul></div></section>
+<section class="band rev"><div class="wrap"><div class="head"><div><p class="kick">5.0 on Google</p><h2>What customers say.</h2></div><p><a href="{S["maps"]}" rel="noopener">Read all our Google reviews</a></p></div><div class="quotes"><blockquote>“Clean and welcoming shop with great selection right across the street from the mall.”<cite>J Cuts, Google review</cite></blockquote><blockquote>“Great place, great prices open late what more could u want?”<cite>Jesse L., Google review</cite></blockquote><blockquote>“Good prices. Good inventory too.”<cite>Savannah R., Google review</cite></blockquote></div></div></section>
+<section class="wrap" id="visit"><div class="mid"><p class="kick">Plan your stop</p><h2>Close by is the point.</h2></div>{visit_cards()}</section>
+<section class="wrap faq"><div><p class="kick">Good to know</p><h2>Quick answers.</h2></div><div>{faq_html(HOME_FAQ)}</div></section>'''
+    return shell(P, 0, "", "24-Hour Smoke Shop in Chula Vista | Chula Vista Smoke & Market",
+        "Chula Vista's 24-hour smoke shop at 573 H St, across from the mall. Cigars, vapes, glass, hookah, papers, snacks and drinks. Call (619) 626-6548.", body, [store_ld()])
+
+def crumbs_ld(slug, name):
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+        {"@type": "ListItem", "position": 2, "name": name, "item": f"{SITE}/{slug}/"}]}
+
+def product(P, p):
+    secs = ""
+    for h, c in p["sections"]:
+        inner = "<ul>" + "".join(f"<li>{E(x)}</li>" for x in c) + "</ul>" if isinstance(c, list) else f"<p>{E(c)}</p>"
+        secs += f"<section><h2>{E(h)}</h2>{inner}</section>"
+    if p.get("brands"):
+        bl = lambda t, x: f"<section><h2>{t}</h2><p class='brands'>" + "".join(f"<span>{E(b)}</span>" for b in x) + "</p></section>"
+        secs = bl("Cigar brands" if p.get("brands2") else "Brands we carry", p["brands"]) + (bl("Cigarettes", p["brands2"]) if p.get("brands2") else "") + secs
+    if p.get("img"):
+        secs = f'<img class="shot" src="{asset(P, 1, p["img"][0] + ".webp")}" alt="{E(p["img"][1])}" width="1100" height="960">' + secs
+    body = f'''<section class="phead"><div class="wrap"><p class="crumb"><a href="{rel(P, 1)}">Home</a> / {E(p["name"])}</p><h1>{E(p["h1"])}</h1><p class="lead">{E(p["intro"])}</p><p class="row">{call("btn solid")}{go("btn line")}</p></div></section>
+<div class="wrap prod"><div class="copy">{secs}<section class="faq1"><h2>Questions</h2>{faq_html(p["faqs"])}</section></div>
+<aside class="card"><h2>Stop by</h2><p><b>573 H St</b><br>Chula Vista, CA 91910<br>Across from Chula Vista Center</p><p><b>Open 24 hours</b><br>Every day</p><p><a href="tel:{S["tel"]}">{S["phone"]}</a></p><p>21+ with valid ID for age-restricted products.</p></aside></div>
+<section class="band"><div class="wrap"><h2 class="sm">More on the shelves</h2><div class="tiles">{tiles(P, 1, p["slug"])}</div></div></section>'''
+    return shell(P, 1, p["slug"], p["title"], p["desc"], body, [crumbs_ld(p["slug"], p["name"])])
+
+def visit(P):
+    body = f'''<section class="phead"><div class="wrap"><p class="crumb"><a href="{rel(P, 1)}">Home</a> / Visit</p><h1>Find us on H Street.</h1><p class="lead">573 H St, Chula Vista, CA 91910. Across from Chula Vista Center, open 24 hours every day.</p></div></section>
+<section class="wrap flush">{visit_cards()}</section>
+<div class="wrap prod wide"><div class="copy">
+<section><h2>Coming from the mall</h2><p>We’re across H Street from Chula Vista Center. If you’re at the movies or finishing dinner, you’re already here.</p></section>
+<section><h2>Coming by trolley</h2><p>Take the Blue Line to H Street station, at 745 H St. We’re on the same street, a few blocks away at number 573.</p></section>
+<section><h2>Staying at the bayfront</h2><p>From Gaylord Pacific and the marina, head inland to H Street and look for number 573. We’re open whenever your event lets out. <a href="{rel(P, 1, "near-gaylord-pacific")}">More for bayfront guests</a>.</p></section>
+<section><h2>From around the South Bay</h2><p>We’re the 24-hour stop for Eastlake, Otay Ranch, Bonita and National City too. If you’re making the drive for one thing, call {S["phone"]} first and we’ll make sure it’s here.</p></section>
+</div></div>
+<section class="wrap faq"><div><h2>Quick answers.</h2></div><div>{faq_html(HOME_FAQ[2:])}</div></section>'''
+    return shell(P, 1, "visit", "Hours & Directions: 573 H St, Chula Vista | Open 24 Hours",
+        "Find Chula Vista Smoke & Market at 573 H St, Chula Vista, CA 91910, across from Chula Vista Center. Open 24 hours every day. Call (619) 626-6548.", body, [crumbs_ld("visit", "Visit")])
+
+def about(P):
+    body = f'''<section class="phead"><div class="wrap"><p class="crumb"><a href="{rel(P, 1)}">Home</a> / About us</p><h1>Your corner of H Street, all night.</h1><p class="lead">Chula Vista Smoke &amp; Market is an independent smoke shop and corner market at 573 H St, open 24 hours a day.</p></div></section>
+<div class="wrap prod"><div class="copy"><img class="shot" src="{asset(P, 1, "store.webp")}" width="1000" height="1200" alt="Inside the Chula Vista shop, with glass, vape cases and the snack aisle">
+<section><h2>Half smoke shop, half market</h2><p>One side is glass, vapes, papers, hookah and cigars from the humidor. The other is iced coffee, cold drinks, snacks, international candy, grocery basics and California Lottery. Plenty of stops need a bit of both.</p></section>
+<section><h2>Two stores, one crew</h2><p>We also run Little Italy Smoke &amp; Vape at 1835 Columbia St in downtown San Diego. It’s open 24 hours too. <a href="https://littleitalysmokevape.com/">See the Little Italy store</a>.</p></section>
+<section><h2>How we work</h2><p>We’ll tell you straight if we don’t have something or don’t know. We check ID for tobacco, vapes and other 21+ products every time.</p></section></div>
+<aside class="card"><h2>Stop by</h2><p><b>573 H St</b><br>Chula Vista, CA 91910</p><p><b>Open 24 hours</b><br>Every day</p><p><a href="tel:{S["tel"]}">{S["phone"]}</a></p></aside></div>'''
+    return shell(P, 1, "about", "About Us | Chula Vista Smoke & Market, 573 H St", "An independent 24-hour smoke shop and corner market at 573 H St, Chula Vista, and the sister store of Little Italy Smoke & Vape in San Diego.", body, [crumbs_ld("about", "About us")])
+
+def notfound(P):
+    return shell(P, 0, "404", "Page not found | Chula Vista Smoke & Market", "That page isn't here.",
+        f'<section class="phead"><div class="wrap"><h1>That page isn’t here.</h1><p class="lead">The shop still is: 573 H St, open 24 hours.</p><p class="row"><a class="btn solid" href="{rel(P,0)}">Go to the home page</a>{call()}</p></div></section>', [])
+
+def main():
+    for name, P in (("dist", False), ("preview", True)):
+        out = ROOT / name
+        shutil.rmtree(out, ignore_errors=True)
+        shutil.copytree(ROOT / "assets", out / "assets")
+        for f in ("style.css", "site.js"):
+            shutil.copy(ROOT / f, out / "assets" / f)
+        (out / "index.html").write_text(home(P))
+        for p in PAGES:
+            (out / p["slug"]).mkdir(); (out / p["slug"] / "index.html").write_text(product(P, p))
+        (out / "about").mkdir(); (out / "about" / "index.html").write_text(about(P))
+        (out / "visit").mkdir(); (out / "visit" / "index.html").write_text(visit(P))
+        if not P:
+            (out / "404.html").write_text('<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Page not found | Chula Vista Smoke & Market</title><body style="margin:0;min-height:100vh;display:grid;place-content:center;padding:24px;background:#09050d;color:#f8fafc;font:18px/1.6 system-ui;text-align:center"><h1>That page isn’t here.</h1><p>The shop still is: 573 H St, Chula Vista, open 24 hours.</p><p><a style="color:#c084fc" href="tel:+16196266548">(619) 626-6548</a></p>')
+            (out / ".nojekyll").write_text("")
+            urls = [""] + [p["slug"] + "/" for p in PAGES] + ["visit/", "about/"]
+            (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{SITE}/{u}</loc></url>\n" for u in urls) + "</urlset>\n")
+            (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+    for p in PAGES + [dict(slug="visit", title="Hours & Directions: 573 H St, Chula Vista | Open 24 Hours", desc="")]:
+        print(f'{p["slug"]:16} title {len(p["title"])} desc {len(p["desc"])}')
+
+if __name__ == "__main__":
+    main()

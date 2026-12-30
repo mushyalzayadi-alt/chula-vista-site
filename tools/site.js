@@ -15,8 +15,9 @@
     show(false);
   });
   document.getElementById('gn').addEventListener('click', () => {
-    document.getElementById('gq').textContent = 'Sorry, this site is for adults 21 and older.';
-    document.getElementById('gt').textContent = 'You can close this page.';
+    const es = document.documentElement.lang === 'es';
+    document.getElementById('gq').textContent = es ? 'Este sitio es solo para mayores de 21 años.' : 'Sorry, this site is for adults 21 and older.';
+    document.getElementById('gt').textContent = es ? 'Puedes cerrar esta página.' : 'You can close this page.';
     document.getElementById('gb').remove();
   });
 }

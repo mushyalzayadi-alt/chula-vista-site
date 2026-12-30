@@ -190,10 +190,52 @@ PAGES = [
   ],
   faqs=[("Is there a smoke shop near Gaylord Pacific open 24 hours?", "Yes. Chula Vista Smoke & Market at 573 H St never closes."),
         ("Do you deliver?", "Snacks, drinks and essentials are on DoorDash and Uber Eats.")]),
+ dict(slug="near-san-ysidro-border", name="Near the San Ysidro border", icon="nav", hide=True, tile="",
+  title="24-Hour Smoke Shop Near the San Ysidro Border | Chula Vista",
+  desc="Just crossed at San Ysidro or Otay Mesa? We're a 24-hour smoke shop and market off I-5 at 573 H St, Chula Vista. Call (619) 626-6548. 21+.",
+  h1="Just crossed the border? We're open.",
+  intro="Hours in line, phone dying, nothing to drink. We're a straight shot up I-5 from San Ysidro, and it doesn't matter what time you got through.",
+  sections=[
+   ("From the San Ysidro crossing", "By car, take I-5 north to the H Street exit in Chula Vista and head east on H Street to number 573. With light traffic it's usually 10 to 15 minutes. If you walked across, the Blue Line trolley starts right at the border. Ride it north to H Street station, then go east on H Street."),
+   ("From the Otay Mesa crossing", "Take SR-905 west, then I-805 north to the H Street exit, and head west on H Street to number 573. We're across from Chula Vista Center."),
+   ("Good first stop for", ["Iced coffee, water and energy drinks", "Snacks and groceries for the rest of the drive", "Vapes, pods and coils", "Cigars, cigarettes and papers", "California Lottery"]),
+   ("Heading south? Leave the vape here", "Mexico bans bringing in vapes and e-cigarettes, and travelers can lose the device and be fined. Don't pack one for Tijuana, Rosarito or Ensenada. Pick yours up on the way back instead. Tobacco has its own customs limits in both directions, so check the rules before you cross."),
+  ],
+  faqs=[("What's a smoke shop near the San Ysidro border that's open 24 hours?", "Chula Vista Smoke & Market at 573 H St, Chula Vista. Take I-5 north to H Street. We never close."),
+        ("Can I get there by trolley from the border?", "Yes. Take the Blue Line from San Ysidro to H Street station, at 745 H St. We're on the same street at number 573."),
+        ("Can I take a vape into Mexico?", "No. Mexico prohibits bringing vapes in, and travelers have been fined."),
+        ("¿Hablan español? / Is there a Spanish page?", "Tenemos una página en español con dirección, horario y productos: chulavistasmoke.com/es/")]),
+ dict(slug="national-city", name="For National City", icon="nav", hide=True, tile="",
+  title="24-Hour Smoke Shop & Vape Shop Near National City, CA",
+  desc="A 24-hour smoke shop, vape shop and market minutes from National City at 573 H St, Chula Vista. Take I-5 or I-805 to H Street. (619) 626-6548.",
+  h1="National City's late-night smoke shop is one town over.",
+  intro="Getting off a late shift, or everything near you already locked up? We're the next city south, and we don't have a closing time.",
+  sections=[
+   ("The quick way here", "From the west side, hop on I-5 south to H Street and head east. From Plaza Bonita or the east side, take I-805 south to H Street and head west. Staying off the freeway? National City Boulevard turns into Broadway when you enter Chula Vista. Follow it to H Street, and we're close to that corner."),
+   ("By trolley", "The Blue Line runs from the 8th Street and 24th Street stations straight to H Street. Check the last train home before a late trip."),
+   ("Worth the drive for", ["Pods and coils for Geekvape, Vaporesso and SMOK devices", "Cigars kept in a humidor", "Water pipes, dab rigs and replacement pieces", "Road Trip and Rize mushroom gummies", "A market with iced coffee, snacks and Lottery"]),
+   ("Save yourself a trip", "Tell us what you need at (619) 626-6548 and we'll look before you leave the house."),
+  ],
+  faqs=[("Is there a 24-hour smoke shop near National City?", "Yes. Chula Vista Smoke & Market is just south of National City at 573 H St, Chula Vista, and it's open 24 hours."),
+        ("How do I get there without the freeway?", "Take National City Boulevard south. It becomes Broadway in Chula Vista. Then turn at H Street."),
+        ("Do you deliver to National City?", "Snacks, drinks and essentials are on DoorDash and Uber Eats. Enter your address in either app to see if it's covered.")]),
+ dict(slug="eastlake-otay-ranch", name="For Eastlake & Otay Ranch", icon="nav", hide=True, tile="",
+  title="24-Hour Smoke Shop for Eastlake & Otay Ranch, Chula Vista",
+  desc="Live in Eastlake, Otay Ranch or Rolling Hills? H Street runs straight to our 24-hour smoke shop and market at 573 H St. Call (619) 626-6548.",
+  h1="East side, one street, open all night.",
+  intro="From Eastlake and Otay Ranch there's no trick to it: get to H Street and keep going west. We're across from Chula Vista Center, and always open.",
+  sections=[
+   ("Straight down H Street", "East H Street crosses under I-805 and becomes H Street. Stay on it to number 573. From Otay Ranch, Olympic Parkway to I-805 north and the H Street exit works too."),
+   ("Make it one stop", ["Vape devices, pods and coils", "Glass, papers and grinders", "Humidor cigars for the weekend", "Mushroom chocolates and gummies", "Snacks, iced coffee and groceries"]),
+   ("Call before the longer drive", "It's a drive across town, so make it count. Call (619) 626-6548 with the brand or part you need, and we'll check for you."),
+  ],
+  faqs=[("Is there a smoke shop open late near Eastlake?", "Our shop at 573 H St, Chula Vista is open 24 hours. Take H Street west from Eastlake."),
+        ("Do you carry coils for my device?", "We carry pods and coils for Geekvape, Vaporesso, SMOK, Uwell, Voopoo, Lost Vape and Aspire. Call with the model and we'll check.")]),
 ]
 
 HOME_FAQ = [
  ("Is there a smoke shop open 24 hours in Chula Vista?", "Yes. Chula Vista Smoke & Market is open 24 hours a day, every day, at 573 H St, Chula Vista, CA 91910."),
+ ("Is there a smoke shop near the border or National City?", "Yes. We’re a short drive north of the San Ysidro crossing on I-5 and just south of National City. Take the H Street exit. The Blue Line trolley also stops at H Street."),
  ("Where exactly are you?", "On H Street, across from the Chula Vista Center mall. The H Street trolley station on the Blue Line is on the same street, at 745 H St."),
  ("Can I call to check if you have something?", "Please do. Call (619) 626-6548 at any hour. Shelves change often, and we'd rather check than have you drive over for nothing."),
  ("Do I need ID?", "Yes. You must be 21 or older with a valid ID for tobacco, vapes and other age-restricted products."),
@@ -223,7 +265,7 @@ def store_ld():
       "hasMap": S["maps"], "sameAs": [S["instagram"], S["maps"]], "currenciesAccepted": "USD",
       "alternateName": ["Chula Vista Smoke and Market", "Chula Vista Smoke & Market LLC"],
       "contactPoint": {"@type": "ContactPoint", "telephone": S["tel"], "contactType": "customer service", "areaServed": "Chula Vista, CA", "availableLanguage": "English"},
-      "areaServed": [{"@type": "City", "name": n} for n in ("Chula Vista", "National City", "Bonita")],
+      "areaServed": [{"@type": "City", "name": n} for n in ("Chula Vista", "National City", "Bonita", "San Ysidro", "Imperial Beach", "San Diego")],
       "hasOfferCatalog": {"@type": "OfferCatalog", "name": "What we carry", "itemListElement": [{"@type": "OfferCatalog", "name": p["name"], "url": f"{SITE}/{p['slug']}/", "description": p["tile"]} for p in PAGES if not p.get("hide")]}}
 
 def faq_ld(items):
@@ -247,10 +289,12 @@ def shell(P, depth, slug, title, desc, body, ld):
     L = lambda s="": rel(P, depth, s)
     navs = [("", "Home"), ("vape-shop", "Vapes"), ("glass", "Glass"), ("tobacco-cigars", "Cigars"), ("mushroom-chocolates", "Mushrooms"), ("market", "Market"), ("lottery", "Lottery"), ("visit", "Visit")]
     nav = "".join(f'<a href="{L(s)}"{" aria-current=page" if s == slug else ""}>{n}</a>' for s, n in navs[1:])
-    foot = "".join(f'<a href="{L(p["slug"])}">{E(p["name"])}</a>' for p in PAGES)
+    foot = "".join(f'<a href="{L(p["slug"])}">{E(p["name"])}</a>' for p in PAGES if not p.get("hide"))
+    area = "".join(f'<a href="{L(p["slug"])}">{E(p["name"])}</a>' for p in PAGES if p.get("hide")) + f'<a href="{L("es")}" lang="es" hreflang="es">Español</a>'
     foot += f'<a href="{L("about")}">About us</a><a href="{L("privacy")}">Privacy and terms</a>'
     lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
     robots = '<meta name="robots" content="noindex">' if (P or not LIVE) else '<meta name="robots" content="index,follow,max-image-preview:large">'
+    alt = f'<link rel="alternate" hreflang="en" href="{SITE}/"><link rel="alternate" hreflang="es" href="{SITE}/es/"><link rel="alternate" hreflang="x-default" href="{SITE}/">\n' if slug in ("", "es") else ""
     canon = "" if slug == "404" else f'<link rel="canonical" href="{url}">'
     search = '<meta name="claude:search" content="Preview of a new website for a 24-hour smoke shop and corner market in Chula Vista. Dark purple design with pages for each product category, a visit page, and call and directions buttons.">' if P and not slug else ""
     return f'''<!DOCTYPE html>
@@ -270,7 +314,7 @@ def shell(P, depth, slug, title, desc, body, ld):
 <link rel="icon" href="{a("icon-192.png")}"><link rel="apple-touch-icon" href="{a("icon-192.png")}">
 <link rel="preload" href="{a("bricolage.woff2")}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{a("style.css")}">
-<link rel="alternate" type="text/plain" title="llms.txt" href="{"../" * depth}llms.txt">
+{alt}<link rel="alternate" type="text/plain" title="llms.txt" href="{"../" * depth}llms.txt">
 {lds}
 </head>
 <body>
@@ -287,6 +331,7 @@ def shell(P, depth, slug, title, desc, body, ld):
 <footer><div class="wrap cols">
 <div><p class="fbrand">Chula Vista<br>Smoke + Market</p><p>A 24-hour smoke shop and corner market on H Street, across from Chula Vista Center.</p></div>
 <div><h2>Shop</h2>{foot}</div>
+<div><h2>South Bay</h2>{area}</div>
 <div><h2>Contact</h2><p>573 H St<br>Chula Vista, CA 91910</p><p>Open 24 hours, every day</p><a href="tel:{S["tel"]}">{S["phone"]}</a><a href="{L("visit")}">Contact and directions</a><a href="{S["instagram"]}" rel="noopener">Instagram</a></div>
 </div><div class="wrap legal"><span>© 2026 {E(S["name"])}</span><span>21+ with valid ID for age-restricted products</span></div></footer>
 <div class="dock">{call("btn line", "Call")}{go("btn gold")}</div>
@@ -330,6 +375,8 @@ def home(P):
 <p>We built Chula Vista Smoke &amp; Market to be the kind of place we wanted in our own neighborhood. No scavenger hunts and no vague answers about what’s in stock.</p>
 <p>Looking for one good cigar, a replacement bowl or a midnight snack? We’ll help you find it and get you back on your way.</p>
 <ul class="stats"><li><b>24/7</b>Open all day, all night</li><li><b>21+</b>ID required</li><li><b>Local</b>Independent shop</li></ul></div></section>
+<section class="wrap south"><div class="mid"><p class="kick">All over the South Bay</p><h2>However you’re getting here.</h2></div><div class="tiles">{"".join(f'<a class="tile" href="{rel(P, 0, u)}"><h3>{t}</h3><p>{d}</p><span class="more">{"Ver página" if u == "es" else "Directions"} {icon("arrow", 14)}</span></a>' for u, t, d in [
+ ("near-san-ysidro-border", "Crossing the border", "I-5 north or the Blue Line trolley, at any hour."), ("national-city", "National City", "One town south, by freeway, trolley or Broadway."), ("eastlake-otay-ranch", "Eastlake and Otay Ranch", "Straight down H Street."), ("near-gaylord-pacific", "Bayfront and Gaylord Pacific", "For after the event lets out."), ("es", "En español", "Dirección, horario y productos.")])}</div></section>
 <section class="band rev"><div class="wrap"><div class="head"><div><p class="kick">5.0 on Google</p><h2>What customers say.</h2></div><p><a href="{S["maps"]}" rel="noopener">Read all our Google reviews</a></p></div><div class="quotes"><blockquote>“Clean and welcoming shop with great selection right across the street from the mall.”<cite>J Cuts, Google review</cite></blockquote><blockquote>“Great place, great prices open late what more could u want?”<cite>Jesse L., Google review</cite></blockquote><blockquote>“Good prices. Good inventory too.”<cite>Savannah R., Google review</cite></blockquote></div></div></section>
 <section class="wrap" id="visit"><div class="mid"><p class="kick">Plan your stop</p><h2>Close by is the point.</h2></div>{visit_cards()}</section>
 <section class="wrap faq"><div><p class="kick">Good to know</p><h2>Quick answers.</h2></div><div>{faq_html(HOME_FAQ)}</div></section>'''
@@ -415,12 +462,33 @@ def llms():
 ## Visiting
 
 - [Hours and directions]({SITE}/visit/): location, trolley and getting here
-{pick(True)}- [About us]({SITE}/about/): who we are
+{pick(True)}- [Página en español]({SITE}/es/): dirección, horario y productos\n- [About us]({SITE}/about/): who we are
 - [Privacy and terms]({SITE}/privacy/): what this site stores and how to use it
 
 ## Common questions
 
 {qa}"""
+
+def espanol(P):
+    faq = [("¿Hay una tienda para fumadores abierta las 24 horas en Chula Vista?", "Sí. Chula Vista Smoke & Market está en 573 H St, Chula Vista, y abre las 24 horas, todos los días."),
+      ("¿Cómo llego desde la frontera de San Ysidro?", "En auto, toma la I-5 norte hasta la salida de H Street y sigue al este hasta el 573. En trolley, toma la Blue Line hasta la estación H Street."),
+      ("¿Puedo llevar un vape a México?", "No. México prohíbe ingresar vapeadores y cigarros electrónicos, y te pueden multar. Déjalo en casa."),
+      ("¿Necesito identificación?", "Sí. Debes tener 21 años o más y una identificación oficial vigente, como un pasaporte o una licencia, para comprar tabaco, vapes y otros productos con restricción de edad.")]
+    items = [("vape-shop", "Vapes", "Geekvape, Vaporesso, SMOK, Uwell y Voopoo, con pods y resistencias."), ("tobacco-cigars", "Puros y cigarros", "Puros de humidor: Cohiba, Montecristo, Romeo y Julieta y más."), ("glass", "Pipas y bongs", "Pipas de vidrio, bongs, dab rigs y repuestos."), ("rolling-papers", "Papel para enrolar", "RAW, OCB, Elements y Zig-Zag, charolas y grinders."), ("hookah", "Hookah", "Hookahs, carbón, mangueras y tabaco."), ("mushroom-chocolates", "Chocolates de hongos", "Rize y Kali Kaps."), ("mushroom-gummies", "Gomitas de hongos", "Road Trip y Rize."), ("market", "Mini súper 24 horas", "Café frío, bebidas, botanas, dulces y abarrotes."), ("lottery", "Lotería de California", "Scratchers, Powerball y Mega Millions. 18+.")]
+    t = "".join(f'<a class="tile" href="{rel(P, 1, u)}"><h3>{n}</h3><p>{d}</p><span class="more">Ver en inglés {icon("arrow", 14)}</span></a>' for u, n, d in items)
+    body = f'''<section class="phead"><div class="wrap"><h1>Smoke shop abierta 24 horas en Chula Vista.</h1><p class="lead">Vapes, puros, pipas, hookah y un mini súper en 573 H St, frente al centro comercial Chula Vista Center. Nunca cerramos.</p><p class="row">{call("btn solid", "Llamar " + S["phone"])}{go("btn line", "Cómo llegar")}</p></div></section>
+<section class="wrap flush"><h2 class="sm">Qué vendemos</h2><div class="tiles">{t}</div></section>
+<div class="wrap prod wide"><div class="copy"><section><h2>Si vienes de Tijuana</h2><p>Desde la garita de San Ysidro, toma la I-5 norte y sal en H Street. Con poco tráfico son de 10 a 15 minutos. Si cruzas a pie, la Blue Line del trolley sale junto a la frontera y llega a la estación H Street. Desde Otay, toma la 905 oeste, luego la I-805 norte y sal en H Street.</p></section>
+<section><h2>Si vas para México</h2><p>No lleves tu vape. México prohíbe ingresar vapeadores, y te lo pueden quitar y multarte. El tabaco también tiene límites en la aduana, así que revisa las reglas antes de cruzar.</p></section>
+<section><h2>Horario y dirección</h2><p>Abierto las 24 horas, todos los días. 573 H St, Chula Vista, CA 91910. Teléfono: <a href="tel:{S["tel"]}">{S["phone"]}</a>.</p></section>
+<section><h2>Solo mayores de 21</h2><p>Pedimos identificación oficial vigente para tabaco, vapes y otros productos con restricción de edad.</p></section></div></div>
+<section class="wrap faq"><div><h2>Preguntas frecuentes</h2></div><div>{faq_html(faq)}</div></section>'''
+    title = "Smoke Shop 24 Horas en Chula Vista, Cerca de la Frontera"
+    desc = "Vapes, puros, pipas, hookah y mini súper abiertos las 24 horas en 573 H St, Chula Vista, cerca de la garita de San Ysidro. (619) 626-6548. 21+."
+    h = shell(P, 1, "es", title, desc, body, [store_ld(), faq_ld(faq)])
+    for a, b in [('<html lang="en">', '<html lang="es">'), ("Skip to content", "Ir al contenido"), ("Open 24 hours <i>", "Abierto 24 horas <i>"), ("21+ only</p>", "Solo 21+</p>"), ("Are you 21 or older?", "¿Tienes 21 años o más?"), ("We sell tobacco and related products. You must be of legal age to enter this site.", "Vendemos tabaco y productos relacionados. Debes ser mayor de edad para entrar."), ("Yes, I am 21+", "Sí, tengo 21+"), ("<span>Directions</span>", "<span>Cómo llegar</span>"), ("<span>Call</span>", "<span>Llamar</span>"), ("<span>Call (", "<span>Llamar (")]:
+        h = h.replace(a, b)
+    return h
 
 def notfound(P):
     return shell(P, 0, "404", "Page not found | Chula Vista Smoke & Market", "That page isn't here.",
@@ -436,13 +504,14 @@ def main():
         (out / "index.html").write_text(home(P))
         for p in PAGES:
             (out / p["slug"]).mkdir(); (out / p["slug"] / "index.html").write_text(product(P, p))
+        (out / "es").mkdir(); (out / "es" / "index.html").write_text(espanol(P))
         (out / "privacy").mkdir(); (out / "privacy" / "index.html").write_text(privacy(P))
         (out / "about").mkdir(); (out / "about" / "index.html").write_text(about(P))
         (out / "visit").mkdir(); (out / "visit" / "index.html").write_text(visit(P))
         if not P:
             (out / "404.html").write_text('<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Page not found | Chula Vista Smoke & Market</title><body style="margin:0;min-height:100vh;display:grid;place-content:center;padding:24px;background:#09050d;color:#f8fafc;font:18px/1.6 system-ui;text-align:center"><h1>That page isn’t here.</h1><p>The shop still is: 573 H St, Chula Vista, open 24 hours.</p><p><a style="color:#c084fc" href="tel:+16196266548">(619) 626-6548</a></p>')
             (out / ".nojekyll").write_text("")
-            urls = [""] + [p["slug"] + "/" for p in PAGES] + ["visit/", "about/", "privacy/"]
+            urls = [""] + [p["slug"] + "/" for p in PAGES] + ["visit/", "es/", "about/", "privacy/"]
             (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{SITE}/{u}</loc><lastmod>{datetime.date.today()}</lastmod></url>\n" for u in urls) + "</urlset>\n")
             bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "Bingbot", "Googlebot"]
             (out / "robots.txt").write_text("# Search engines and AI assistants are welcome.\nUser-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\nAllow: /\n\n" + "\n".join("User-agent: " + b for b in bots) + f"\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")

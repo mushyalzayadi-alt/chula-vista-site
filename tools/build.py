@@ -2,11 +2,12 @@
 """Builds chulavistasmoke.com.  Run: python3 build.py
 Writes dist/ (upload this to the host) and preview/ (same site, links that work offline).
 Change store details in STORE, page text in PAGES, then run it again."""
-import html, json, pathlib, shutil
+import datetime, html, json, pathlib, shutil
 
 ROOT = pathlib.Path(__file__).parent
 SITE = "https://chulavistasmoke.com"
 LIVE = True    # False hides every page from Google
+INDEXNOW = "4cc8ba38aac2f19870018ce476c77b9b"  # lets Bing (which feeds ChatGPT search) hear about changes
 STORE = dict(
     name="Chula Vista Smoke & Market", street="573 H St", city="Chula Vista", state="CA", zip="91910",
     phone="(619) 626-6548", tel="+16196266548", lat=32.6315173, lng=-117.0885072,
@@ -219,7 +220,17 @@ def store_ld():
       "address": {"@type": "PostalAddress", "streetAddress": S["street"], "addressLocality": S["city"], "addressRegion": S["state"], "postalCode": S["zip"], "addressCountry": "US"},
       "geo": {"@type": "GeoCoordinates", "latitude": S["lat"], "longitude": S["lng"]},
       "openingHoursSpecification": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "00:00", "closes": "23:59"},
-      "hasMap": S["maps"], "sameAs": [S["instagram"], S["maps"]]}
+      "hasMap": S["maps"], "sameAs": [S["instagram"], S["maps"]], "currenciesAccepted": "USD",
+      "alternateName": ["Chula Vista Smoke and Market", "Chula Vista Smoke & Market LLC"],
+      "contactPoint": {"@type": "ContactPoint", "telephone": S["tel"], "contactType": "customer service", "areaServed": "Chula Vista, CA", "availableLanguage": "English"},
+      "areaServed": [{"@type": "City", "name": n} for n in ("Chula Vista", "National City", "Bonita")],
+      "hasOfferCatalog": {"@type": "OfferCatalog", "name": "What we carry", "itemListElement": [{"@type": "OfferCatalog", "name": p["name"], "url": f"{SITE}/{p['slug']}/", "description": p["tile"]} for p in PAGES if not p.get("hide")]}}
+
+def faq_ld(items):
+    return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in items]}
+
+def page_ld(slug, title, desc):
+    return {"@context": "https://schema.org", "@type": "WebPage", "@id": f"{SITE}/{slug}/#page", "url": f"{SITE}/{slug}/", "name": title, "description": desc, "inLanguage": "en-US", "isPartOf": {"@id": SITE + "/#website"}, "about": {"@id": SITE + "/#store"}}
 
 def faq_html(items):
     return "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in items)
@@ -237,7 +248,7 @@ def shell(P, depth, slug, title, desc, body, ld):
     navs = [("", "Home"), ("vape-shop", "Vapes"), ("glass", "Glass"), ("tobacco-cigars", "Cigars"), ("mushroom-chocolates", "Mushrooms"), ("market", "Market"), ("lottery", "Lottery"), ("visit", "Visit")]
     nav = "".join(f'<a href="{L(s)}"{" aria-current=page" if s == slug else ""}>{n}</a>' for s, n in navs[1:])
     foot = "".join(f'<a href="{L(p["slug"])}">{E(p["name"])}</a>' for p in PAGES)
-    foot += f'<a href="{L("about")}">About us</a>'
+    foot += f'<a href="{L("about")}">About us</a><a href="{L("privacy")}">Privacy</a>'
     lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
     robots = '<meta name="robots" content="noindex">' if (P or not LIVE) else '<meta name="robots" content="index,follow,max-image-preview:large">'
     canon = "" if slug == "404" else f'<link rel="canonical" href="{url}">'
@@ -259,6 +270,7 @@ def shell(P, depth, slug, title, desc, body, ld):
 <link rel="icon" href="{a("icon-192.png")}"><link rel="apple-touch-icon" href="{a("icon-192.png")}">
 <link rel="preload" href="{a("bricolage.woff2")}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{a("style.css")}">
+<link rel="alternate" type="text/plain" title="llms.txt" href="{"../" * depth}llms.txt">
 {lds}
 </head>
 <body>
@@ -275,7 +287,7 @@ def shell(P, depth, slug, title, desc, body, ld):
 <footer><div class="wrap cols">
 <div><p class="fbrand">Chula Vista<br>Smoke + Market</p><p>A 24-hour smoke shop and corner market on H Street, across from Chula Vista Center.</p></div>
 <div><h2>Shop</h2>{foot}</div>
-<div><h2>Visit</h2><p>573 H St<br>Chula Vista, CA 91910</p><p>Open 24 hours, every day</p><a href="tel:{S["tel"]}">{S["phone"]}</a><a href="{L("visit")}">Directions and details</a><a href="{S["instagram"]}" rel="noopener">Instagram</a></div>
+<div><h2>Contact</h2><p>573 H St<br>Chula Vista, CA 91910</p><p>Open 24 hours, every day</p><a href="tel:{S["tel"]}">{S["phone"]}</a><a href="{L("visit")}">Directions and details</a><a href="{S["instagram"]}" rel="noopener">Instagram</a></div>
 </div><div class="wrap legal"><span>© 2026 {E(S["name"])}</span><span>21+ with valid ID for age-restricted products</span></div></footer>
 <div class="dock">{call("btn line", "Call")}{go("btn gold")}</div>
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gq" hidden><div>
@@ -322,7 +334,7 @@ def home(P):
 <section class="wrap" id="visit"><div class="mid"><p class="kick">Plan your stop</p><h2>Close by is the point.</h2></div>{visit_cards()}</section>
 <section class="wrap faq"><div><p class="kick">Good to know</p><h2>Quick answers.</h2></div><div>{faq_html(HOME_FAQ)}</div></section>'''
     return shell(P, 0, "", "24-Hour Smoke Shop in Chula Vista | Chula Vista Smoke & Market",
-        "Chula Vista's 24-hour smoke shop at 573 H St, across from the mall. Cigars, vapes, glass, hookah, papers, snacks and drinks. Call (619) 626-6548.", body, [store_ld()])
+        "Chula Vista's 24-hour smoke shop at 573 H St, across from the mall. Cigars, vapes, glass, hookah, papers, snacks and drinks. Call (619) 626-6548.", body, [store_ld(), {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": S["name"], "publisher": {"@id": SITE + "/#store"}, "inLanguage": "en-US"}, faq_ld(HOME_FAQ)])
 
 def crumbs_ld(slug, name):
     return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -343,7 +355,7 @@ def product(P, p):
 <div class="wrap prod"><div class="copy">{secs}<section class="faq1"><h2>Questions</h2>{faq_html(p["faqs"])}</section></div>
 <aside class="card"><h2>Stop by</h2><p><b>573 H St</b><br>Chula Vista, CA 91910<br>Across from Chula Vista Center</p><p><b>Open 24 hours</b><br>Every day</p><p><a href="tel:{S["tel"]}">{S["phone"]}</a></p><p>21+ with valid ID for age-restricted products.</p></aside></div>
 <section class="band"><div class="wrap"><h2 class="sm">More on the shelves</h2><div class="tiles">{tiles(P, 1, p["slug"])}</div></div></section>'''
-    return shell(P, 1, p["slug"], p["title"], p["desc"], body, [crumbs_ld(p["slug"], p["name"])])
+    return shell(P, 1, p["slug"], p["title"], p["desc"], body, [store_ld(), crumbs_ld(p["slug"], p["name"]), page_ld(p["slug"], p["title"], p["desc"]), faq_ld(p["faqs"])])
 
 def visit(P):
     body = f'''<section class="phead"><div class="wrap"><p class="crumb"><a href="{rel(P, 1)}">Home</a> / Visit</p><h1>Find us on H Street.</h1><p class="lead">573 H St, Chula Vista, CA 91910. Across from Chula Vista Center, open 24 hours every day.</p></div></section>
@@ -356,7 +368,7 @@ def visit(P):
 </div></div>
 <section class="wrap faq"><div><h2>Quick answers.</h2></div><div>{faq_html(HOME_FAQ[2:])}</div></section>'''
     return shell(P, 1, "visit", "Hours & Directions: 573 H St, Chula Vista | Open 24 Hours",
-        "Find Chula Vista Smoke & Market at 573 H St, Chula Vista, CA 91910, across from Chula Vista Center. Open 24 hours every day. Call (619) 626-6548.", body, [crumbs_ld("visit", "Visit")])
+        "Find Chula Vista Smoke & Market at 573 H St, Chula Vista, CA 91910, across from Chula Vista Center. Open 24 hours every day. Call (619) 626-6548.", body, [store_ld(), crumbs_ld("visit", "Visit")])
 
 def about(P):
     body = f'''<section class="phead"><div class="wrap"><p class="crumb"><a href="{rel(P, 1)}">Home</a> / About us</p><h1>Your corner of H Street, all night.</h1><p class="lead">Chula Vista Smoke &amp; Market is an independent smoke shop and corner market at 573 H St, open 24 hours a day.</p></div></section>
@@ -366,6 +378,48 @@ def about(P):
 <section><h2>How we work</h2><p>We’ll tell you straight if we don’t have something or don’t know. We check ID for tobacco, vapes and other 21+ products every time.</p></section></div>
 <aside class="card"><h2>Stop by</h2><p><b>573 H St</b><br>Chula Vista, CA 91910</p><p><b>Open 24 hours</b><br>Every day</p><p><a href="tel:{S["tel"]}">{S["phone"]}</a></p></aside></div>'''
     return shell(P, 1, "about", "About Us | Chula Vista Smoke & Market, 573 H St", "An independent 24-hour smoke shop and corner market at 573 H St, Chula Vista, and the sister store of Little Italy Smoke & Vape in San Diego.", body, [crumbs_ld("about", "About us")])
+
+def privacy(P):
+    body = f'''<section class="phead"><div class="wrap"><p class="crumb"><a href="{rel(P, 1)}">Home</a> / Privacy</p><h1>Privacy.</h1><p class="lead">Short version: this website doesn’t ask for your personal information.</p></div></section>
+<div class="wrap prod"><div class="copy"><section><h2>What this site stores</h2><p>There are no accounts, forms, ads or tracking tools on this site. When you confirm you’re 21 or older, your own browser remembers that answer so it doesn’t ask again. You can erase it by clearing this site’s data in your browser.</p></section>
+<section><h2>Our host</h2><p>The site runs on GitHub Pages. Like most web hosts, GitHub may record technical details such as your IP address for security. <a href="https://docs.github.com/site-policy/privacy-policies/github-privacy-statement" rel="noopener">Read GitHub’s privacy statement</a>.</p></section>
+<section><h2>Links to other services</h2><p>Google Maps, Instagram and delivery apps have their own privacy policies.</p></section>
+<section><h2>Questions</h2><p>Call us at <a href="tel:{S["tel"]}">{S["phone"]}</a> or stop by 573 H St, Chula Vista, CA 91910.</p></section></div></div>'''
+    return shell(P, 1, "privacy", "Privacy | Chula Vista Smoke & Market", "How the Chula Vista Smoke & Market website handles your information: no accounts, no forms, no ads and no tracking tools.", body, [crumbs_ld("privacy", "Privacy")])
+
+def llms():
+    pick = lambda skip: "".join(f"- [{p['name']}]({SITE}/{p['slug']}/): {p['desc']}\n" for p in PAGES if bool(p.get("hide")) == skip)
+    br = "".join(f"- {p['name']}: {', '.join(p['brands'] + p.get('brands2', []))}\n" for p in PAGES if p.get("brands"))
+    qa = "".join(f"### {q}\n\n{a}\n\n" for q, a in HOME_FAQ)
+    return f"""# {S['name']}
+
+> 24-hour smoke shop, vape shop and corner market at 573 H St, Chula Vista, CA 91910, across from Chula Vista Center. Open 24 hours a day, 7 days a week. Phone: {S['phone']}.
+
+## Key facts
+
+- Address: 573 H St, Chula Vista, CA 91910, USA
+- Hours: open 24 hours, every day
+- Phone: {S['phone']}
+- Age: 21+ with valid ID for tobacco, vapes, mushroom products, honey packs and CBD; 18+ for California Lottery
+- Delivery: snacks, drinks and essentials on DoorDash and Uber Eats
+- Stock changes often. Call to confirm a specific product.
+- Sister store: [Little Italy Smoke & Vape](https://littleitalysmokevape.com/), 1835 Columbia St, San Diego
+
+## What we carry
+
+{pick(False)}
+## Brands
+
+{br}
+## Visiting
+
+- [Hours and directions]({SITE}/visit/): location, trolley and getting here
+{pick(True)}- [About us]({SITE}/about/): who we are
+- [Privacy]({SITE}/privacy/): what this site stores
+
+## Common questions
+
+{qa}"""
 
 def notfound(P):
     return shell(P, 0, "404", "Page not found | Chula Vista Smoke & Market", "That page isn't here.",
@@ -381,14 +435,18 @@ def main():
         (out / "index.html").write_text(home(P))
         for p in PAGES:
             (out / p["slug"]).mkdir(); (out / p["slug"] / "index.html").write_text(product(P, p))
+        (out / "privacy").mkdir(); (out / "privacy" / "index.html").write_text(privacy(P))
         (out / "about").mkdir(); (out / "about" / "index.html").write_text(about(P))
         (out / "visit").mkdir(); (out / "visit" / "index.html").write_text(visit(P))
         if not P:
             (out / "404.html").write_text('<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Page not found | Chula Vista Smoke & Market</title><body style="margin:0;min-height:100vh;display:grid;place-content:center;padding:24px;background:#09050d;color:#f8fafc;font:18px/1.6 system-ui;text-align:center"><h1>That page isn’t here.</h1><p>The shop still is: 573 H St, Chula Vista, open 24 hours.</p><p><a style="color:#c084fc" href="tel:+16196266548">(619) 626-6548</a></p>')
             (out / ".nojekyll").write_text("")
-            urls = [""] + [p["slug"] + "/" for p in PAGES] + ["visit/", "about/"]
-            (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{SITE}/{u}</loc></url>\n" for u in urls) + "</urlset>\n")
-            (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+            urls = [""] + [p["slug"] + "/" for p in PAGES] + ["visit/", "about/", "privacy/"]
+            (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{SITE}/{u}</loc><lastmod>{datetime.date.today()}</lastmod></url>\n" for u in urls) + "</urlset>\n")
+            bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "Bingbot", "Googlebot"]
+            (out / "robots.txt").write_text("# Search engines and AI assistants are welcome.\nUser-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\nAllow: /\n\n" + "\n".join("User-agent: " + b for b in bots) + f"\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+            (out / "llms.txt").write_text(llms())
+            (out / f"{INDEXNOW}.txt").write_text(INDEXNOW)
     for p in PAGES + [dict(slug="visit", title="Hours & Directions: 573 H St, Chula Vista | Open 24 Hours", desc="")]:
         print(f'{p["slug"]:16} title {len(p["title"])} desc {len(p["desc"])}')
 

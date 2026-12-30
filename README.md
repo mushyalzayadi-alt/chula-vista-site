@@ -8,4 +8,4 @@ Hosted on GitHub Pages from the root of `main`. Sister site: `little-italy-site`
 
 and commit. Don't edit the HTML by hand; the next build overwrites it.
 
-**Launch on chulavistasmoke.com:** set `LIVE = True` in `tools/build.py`, rebuild, and add a `CNAME` file containing `chulavistasmoke.com`. Until then every page tells Google not to list it.
+Live at https://chulavistasmoke.com (domain at Hostinger, DNS points to GitHub Pages; keep the `CNAME` file).

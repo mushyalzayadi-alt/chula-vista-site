@@ -6,7 +6,7 @@ import html, json, pathlib, shutil
 
 ROOT = pathlib.Path(__file__).parent
 SITE = "https://chulavistasmoke.com"
-LIVE = False   # set True once the domain points here, so Google may list the site
+LIVE = True    # False hides every page from Google
 STORE = dict(
     name="Chula Vista Smoke & Market", street="573 H St", city="Chula Vista", state="CA", zip="91910",
     phone="(619) 626-6548", tel="+16196266548", lat=32.6315173, lng=-117.0885072,

@@ -92,6 +92,7 @@ summary:hover{color:var(--purple)}details p{color:var(--soft);max-width:40em;mar
 footer{background:#050208;border-top:1px solid var(--line);padding-block:64px 30px;color:var(--soft);font-size:16px}
 .cols{display:grid;grid-template-columns:minmax(0,1.500fr) repeat(3,minmax(0,1fr));gap:44px}.fbrand{font-size:2rem;color:var(--ink);margin-bottom:16px}.cols>div:first-child p:last-child{max-width:24em}
 footer h2{font-size:1.200rem;color:var(--ink);margin-bottom:14px}.cols a{display:block;padding:6px 0;text-decoration:none}.cols a:hover{color:var(--purple)}.cols p{margin-bottom:10px}
+footer h2.gap{margin-top:28px}.copy li a{color:var(--purple)}
 .legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;border-top:1px solid var(--line);margin-top:48px;padding-top:24px;font-size:14px}
 .dock{display:none}
 .gate{position:fixed;inset:0;z-index:50;background:rgba(14,8,20,.97);display:grid;place-items:center;padding:20px;overflow:auto}.gate[hidden]{display:none}

@@ -1,6 +1,6 @@
 # Chula Vista Smoke & Market website
 
-Hosted on GitHub Pages from the root of `main`. Sister site: `little-italy-site`.
+Hosted on GitHub Pages from the root of `main`.
 
 **Edit:** change text, brands or store details in `tools/build.py` (design in `tools/style.css`), then run
 

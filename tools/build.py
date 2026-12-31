@@ -514,10 +514,9 @@ def about(P):
     body = f'''<section class="phead"><div class="wrap"><p class="crumb"><a href="{rel(P, 1)}">Home</a> / About us</p><h1>Your corner of H Street, all night.</h1><p class="lead">Chula Vista Smoke &amp; Market is an independent smoke shop and corner market at 573 H St, open 24 hours a day.</p></div></section>
 <div class="wrap prod"><div class="copy"><img class="shot" src="{asset(P, 1, "store.webp")}" width="1000" height="1200" alt="Inside the Chula Vista shop, with glass, vape cases and the snack aisle">
 <section><h2>Half smoke shop, half market</h2><p>One side is glass, vapes, papers, hookah and cigars from the humidor. The other is iced coffee, cold drinks, snacks, international candy, grocery basics and California Lottery. Plenty of stops need a bit of both.</p></section>
-<section><h2>Two stores, one crew</h2><p>We also run Little Italy Smoke &amp; Vape at 1835 Columbia St in downtown San Diego. It’s open 24 hours too. <a href="https://littleitalysmokevape.com/">See the Little Italy store</a>.</p></section>
 <section><h2>How we work</h2><p>We’ll tell you straight if we don’t have something or don’t know. We check ID for tobacco, vapes and other 21+ products every time.</p></section></div>
 <aside class="card"><h2>Stop by</h2><p><b>573 H St</b><br>Chula Vista, CA 91910</p><p><b>Open 24 hours</b><br>Every day</p><p><a href="tel:{S["tel"]}">{S["phone"]}</a></p></aside></div>'''
-    return shell(P, 1, "about", "About Us | Chula Vista Smoke & Market, 573 H St", "An independent 24-hour smoke shop and corner market at 573 H St, Chula Vista, and the sister store of Little Italy Smoke & Vape in San Diego.", body, [crumbs_ld("about", "About us")])
+    return shell(P, 1, "about", "About Us | Chula Vista Smoke & Market, 573 H St", "An independent 24-hour smoke shop and corner market at 573 H St, Chula Vista. Smoke shop on one side, cold drinks, snacks and groceries on the other.", body, [crumbs_ld("about", "About us")])
 
 def privacy(P):
     body = f'''<section class="phead"><div class="wrap"><p class="crumb"><a href="{rel(P, 1)}">Home</a> / Privacy and terms</p><h1>Privacy and terms.</h1><p class="lead">Short version: this website doesn’t ask for your personal information.</p></div></section>
@@ -544,7 +543,6 @@ def llms():
 - Age: 21+ with valid ID for tobacco, vapes, mushroom products, honey packs and CBD; 18+ for California Lottery
 - Delivery: snacks, drinks and essentials on DoorDash and Uber Eats
 - Stock changes often. Call to confirm a specific product.
-- Sister store: [Little Italy Smoke & Vape](https://littleitalysmokevape.com/), 1835 Columbia St, San Diego
 
 ## What we carry
 

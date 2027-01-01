@@ -36,3 +36,29 @@
     } catch (e) {}
   }
 }
+// Hides events the day after they end, so the list stays current between builds.
+{
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  document.querySelectorAll('[data-end]').forEach(e => { if (e.dataset.end < today) e.remove(); });
+  document.querySelectorAll('[data-events]').forEach(s => { if (!s.querySelector('[data-end]')) s.remove(); });
+}
+// Google Analytics: page visits, plus taps on "Call" and "Directions". Ad features are off.
+{
+  const id = 'G-T98CH5DSLG', host = 'chulavistasmoke.com';
+  if (location.hostname === host || location.hostname === 'www.' + host) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', id, { allow_google_signals: false, allow_ad_personalization_signals: false });
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+    document.head.appendChild(s);
+    document.addEventListener('click', e => {
+      const a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      if (a.href.startsWith('tel:')) gtag('event', 'call_click');
+      else if (/google\.[^/]+\/maps\/dir/.test(a.href)) gtag('event', 'directions_click');
+    });
+  }
+}

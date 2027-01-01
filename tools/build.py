@@ -2,6 +2,7 @@
 """Builds chulavistasmoke.com.  Run: python3 build.py
 Writes dist/ (upload this to the host) and preview/ (same site, links that work offline).
 Change store details in STORE, page text in PAGES, then run it again."""
+from zoneinfo import ZoneInfo
 import datetime, html, json, pathlib, shutil
 
 ROOT = pathlib.Path(__file__).parent
@@ -375,13 +376,13 @@ def shell(P, depth, slug, title, desc, body, ld):
     url = SITE + ("/" + slug + "/" if slug else "/")
     a = lambda f: asset(P, depth, f)
     L = lambda s="": rel(P, depth, s)
-    navs = [("", "Home"), ("market", "24/7 Market"), ("vape-shop", "Vapes"), ("glass", "Glass"), ("tobacco-cigars", "Cigars"), ("mushroom-chocolates", "Mushrooms"), ("lottery", "Lottery"), ("visit", "Visit")]
+    navs = [("", "Home"), ("market", "24/7 Market"), ("vape-shop", "Vapes"), ("glass", "Glass"), ("tobacco-cigars", "Cigars"), ("mushroom-chocolates", "Mushrooms"), ("lottery", "Lottery"), ("events", "Events"), ("visit", "Visit")]
     nav = "".join(f'<a href="{L(s)}"{" aria-current=page" if s == slug else ""}>{n}</a>' for s, n in navs[1:])
     foot = "".join(f'<a href="{L(p["slug"])}">{E(p["name"])}</a>' for p in PAGES if not p.get("hide"))
     area = "".join(f'<a href="{L(p["slug"])}">{E(p["name"])}</a>' for p in PAGES if p.get("hide") and not p.get("grp")) + f'<a href="{L("es")}" lang="es" hreflang="es">Español</a>'
     shelf = "".join(f'<a href="{L(p["slug"])}">{E(p["name"])}</a>' for p in PAGES if p.get("grp") == "shelf")
     guides = "".join(f'<a href="{L(p["slug"])}">{E(p["name"])}</a>' for p in PAGES if p.get("grp") == "guide")
-    foot += shelf + f'<a href="{L("about")}">About us</a><a href="{L("privacy")}">Privacy and terms</a>'
+    foot += shelf + f'<a href="{L("events")}">Local events</a><a href="{L("about")}">About us</a><a href="{L("privacy")}">Privacy and terms</a>'
     lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
     robots = '<meta name="robots" content="noindex">' if (P or not LIVE) else '<meta name="robots" content="index,follow,max-image-preview:large">'
     alt = f'<link rel="alternate" hreflang="en" href="{SITE}/"><link rel="alternate" hreflang="es" href="{SITE}/es/"><link rel="alternate" hreflang="x-default" href="{SITE}/">\n' if slug in ("", "es") else ""
@@ -525,12 +526,13 @@ def about(P):
 
 def privacy(P):
     body = f'''<section class="phead"><div class="wrap"><p class="crumb"><a href="{rel(P, 1)}">Home</a> / Privacy and terms</p><h1>Privacy and terms.</h1><p class="lead">Short version: this website doesn’t ask for your personal information.</p></div></section>
-<div class="wrap prod"><div class="copy"><section><h2>What this site stores</h2><p>There are no accounts, forms, ads or tracking tools on this site. When you confirm you’re 21 or older, your own browser remembers that answer so it doesn’t ask again. You can erase it by clearing this site’s data in your browser.</p></section>
+<div class="wrap prod"><div class="copy"><section><h2>What this site stores</h2><p>There are no accounts, forms or ads on this site. When you confirm you’re 21 or older, your own browser remembers that answer so it doesn’t ask again. You can erase it by clearing this site’s data in your browser.</p></section>
+<section><h2>Visitor statistics</h2><p>We use Google Analytics to see how many people visit, which pages they read, roughly where they’re visiting from, and whether they tap the call or directions buttons. It uses cookies. We’ve turned its advertising features off, and we don’t use it to identify anyone. You can block it with your browser’s cookie settings or <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Google’s opt-out add-on</a>. <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">See how Google uses this data</a>.</p></section>
 <section><h2>Our host</h2><p>The site runs on GitHub Pages. Like most web hosts, GitHub may record technical details such as your IP address for security. <a href="https://docs.github.com/site-policy/privacy-policies/github-privacy-statement" rel="noopener">Read GitHub’s privacy statement</a>.</p></section>
 <section><h2>Links to other services</h2><p>Google Maps, Instagram and delivery apps have their own privacy policies.</p></section>
 <section><h2>Using this site</h2><p>This site is for adults 21 and older. It’s for information only, and nothing is sold here. Stock, brands and store details can change, so call before you make a special trip. Nothing on this site is medical advice. Brand names belong to their owners, and we name them only to say what we carry.</p></section>
 <section><h2>Questions</h2><p>Call us at <a href="tel:{S["tel"]}">{S["phone"]}</a> or stop by 573 H St, Chula Vista, CA 91910.</p></section></div></div>'''
-    return shell(P, 1, "privacy", "Privacy and Terms | Chula Vista Smoke & Market", "How the Chula Vista Smoke & Market website handles your information: no accounts, no forms, no ads and no tracking tools.", body, [crumbs_ld("privacy", "Privacy")])
+    return shell(P, 1, "privacy", "Privacy and Terms | Chula Vista Smoke & Market", "How the Chula Vista Smoke & Market website handles your information: no accounts, no forms, no ads, and basic visitor statistics.", body, [crumbs_ld("privacy", "Privacy")])
 
 def llms():
     pick = lambda skip: "".join(f"- [{p['name']}]({SITE}/{p['slug']}/): {p['desc']}\n" for p in PAGES if bool(p.get("hide")) == skip)
@@ -557,6 +559,7 @@ def llms():
 {br}
 ## Visiting
 
+- [Local events]({SITE}/events/): concerts, markets and festivals in Chula Vista and downtown San Diego
 - [Hours and directions]({SITE}/visit/): location, trolley and getting here
 {pick(True)}- [Página en español]({SITE}/es/): dirección, horario y productos\n- [About us]({SITE}/about/): who we are
 - [Privacy and terms]({SITE}/privacy/): what this site stores and how to use it
@@ -618,6 +621,29 @@ def notfound(P):
     return shell(P, 0, "404", "Page not found | Chula Vista Smoke & Market", "That page isn't here.",
         f'<section class="phead"><div class="wrap"><h1>That page isn’t here.</h1><p class="lead">The shop still is: 573 H St, open 24 hours.</p><p class="row"><a class="btn solid" href="{rel(P,0)}">Go to the home page</a>{call()}</p></div></section>', [])
 
+EVENTS = json.loads((ROOT / "events.json").read_text())
+EVENTS_TITLE = "Chula Vista Events 2027: Concerts, Amphitheatre & Markets"
+EVENTS_DESC = "Upcoming Chula Vista events: North Island Credit Union Amphitheatre concerts, the Sunday farmers' market and big downtown San Diego weekends."
+EVENTS_FAQ = [
+ ("What concerts are coming to Chula Vista in 2027?", "The North Island Credit Union Amphitheatre calendar includes Iron Maiden on April 22, Megadeth on May 18, A Perfect Circle on June 8, Creed on June 18 and Stick Figure on July 10. Check the venue for changes."),
+ ("What's open late after a show at the Chula Vista amphitheatre?", "Chula Vista Smoke & Market at 573 H St is open 24 hours, every day, with cold drinks, iced coffee, snacks and groceries."),
+ ("Is there a weekly market in Chula Vista?", "Yes. The Chula Vista Farmers' Market runs every Sunday from 10 AM to 2 PM on Park Way, between Third and Fourth Avenues."),
+]
+
+def events(P):
+    """Past events drop off at the next build, and site.js hides them the day after they end."""
+    today = datetime.datetime.now(ZoneInfo("America/Los_Angeles")).date().isoformat()
+    live = sorted((e for e in EVENTS if e["end"] >= today), key=lambda e: (not e.get("weekly"), e["start"]))
+    row = lambda e: f'<li data-end="{e["end"]}"><b>{E(e["label"])}</b><h3>{E(e["name"])}</h3><p class="where">{E(e["where"])}</p><p>{E(e["text"])} <a href="{E(e["url"])}" rel="nofollow noopener">Event details</a></p></li>'
+    sec = lambda h, area: f'<section data-events><h2>{h}</h2><ul class="events">{"".join(row(e) for e in live if e["area"] == area)}</ul></section>'
+    body = f'''<section class="phead"><div class="wrap"><p class="crumb"><a href="{rel(P, 1)}">Home</a> / Events</p><h1>What’s on in Chula Vista.</h1><p class="lead">Amphitheatre concerts, the Sunday market and the big downtown San Diego weekends. We’re open 24 hours, so stop on the way there or on the way home.</p><p class="row">{go("btn solid")}{call("btn line")}</p></div></section>
+<div class="wrap prod"><div class="copy">{sec("Chula Vista events", "cv")}{sec("Downtown San Diego", "sd")}
+<section><h2>Getting around</h2><p>The amphitheatre is in the southeast of the city, off I-805. For downtown San Diego, the Blue Line trolley runs from H Street station, a few blocks along H Street from us. See <a href="{rel(P, 1, "visit")}">directions to the shop</a>.</p></section>
+<section class="faq1"><h2>Questions</h2>{faq_html(EVENTS_FAQ)}</section>
+<section><p>Dates and times can change, so check the event’s own page before you go. Event names belong to their owners, and we aren’t affiliated with them.</p></section></div>
+<aside class="card"><h2>Stop by</h2><p><b>573 H St</b><br>Chula Vista, CA 91910<br>Across from Chula Vista Center</p><p><b>Open 24 hours</b><br>Every day</p><p><a href="tel:{S["tel"]}">{S["phone"]}</a></p></aside></div>'''
+    return shell(P, 1, "events", EVENTS_TITLE, EVENTS_DESC, body, [store_ld(), crumbs_ld("events", "Events"), page_ld("events", EVENTS_TITLE, EVENTS_DESC), faq_ld(EVENTS_FAQ)])
+
 def main():
     for name, P in (("dist", False), ("preview", True)):
         out = ROOT / name
@@ -633,11 +659,12 @@ def main():
             (out / "es" / q["slug"]).mkdir(); (out / "es" / q["slug"] / "index.html").write_text(es_page(P, q))
         (out / "privacy").mkdir(); (out / "privacy" / "index.html").write_text(privacy(P))
         (out / "about").mkdir(); (out / "about" / "index.html").write_text(about(P))
+        (out / "events").mkdir(); (out / "events" / "index.html").write_text(events(P))
         (out / "visit").mkdir(); (out / "visit" / "index.html").write_text(visit(P))
         if not P:
             (out / "404.html").write_text('<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Page not found | Chula Vista Smoke & Market</title><body style="margin:0;min-height:100vh;display:grid;place-content:center;padding:24px;background:#09050d;color:#f8fafc;font:18px/1.6 system-ui;text-align:center"><h1>That page isn’t here.</h1><p>The shop still is: 573 H St, Chula Vista, open 24 hours.</p><p><a style="color:#c084fc" href="tel:+16196266548">(619) 626-6548</a></p>')
             (out / ".nojekyll").write_text("")
-            urls = [""] + [p["slug"] + "/" for p in PAGES] + ["visit/", "es/"] + ["es/" + q["slug"] + "/" for q in ES] + ["about/", "privacy/"]
+            urls = [""] + [p["slug"] + "/" for p in PAGES] + ["events/", "visit/", "es/"] + ["es/" + q["slug"] + "/" for q in ES] + ["about/", "privacy/"]
             (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{SITE}/{u}</loc><lastmod>{datetime.date.today()}</lastmod></url>\n" for u in urls) + "</urlset>\n")
             bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "Bingbot", "Googlebot"]
             (out / "robots.txt").write_text("# Search engines and AI assistants are welcome.\nUser-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\nAllow: /\n\n" + "\n".join("User-agent: " + b for b in bots) + f"\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")

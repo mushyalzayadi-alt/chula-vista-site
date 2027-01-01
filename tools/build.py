@@ -39,7 +39,7 @@ def icon(n, s=18):
 
 # slug, nav name, icon, tile text, title, description, h1, intro, sections[(heading, paragraphs|list)], faqs
 PAGES = [
- dict(slug="vape-shop", name="Vapes", icon="vape", img=("vapes","SMOK, Vaporesso and Geekvape boxes in the vape case at Chula Vista Smoke & Market"), brands=["Geekvape","Vaporesso","SMOK","Uwell (Caliburn)","Voopoo","Lost Vape","Aspire"], tile="Geekvape, Vaporesso, SMOK and more, with pods and coils.",
+ dict(slug="vape-shop", name="Vape shop", icon="vape", img=("vapes","SMOK, Vaporesso and Geekvape boxes in the vape case at Chula Vista Smoke & Market"), brands=["Geekvape","Vaporesso","SMOK","Uwell (Caliburn)","Voopoo","Lost Vape","Aspire"], tile="Geekvape, Vaporesso, SMOK and more, with pods and coils.",
   title="Vape Shop in Chula Vista, Open 24 Hours | 573 H St",
   desc="Geekvape, Vaporesso, SMOK, Uwell and Voopoo devices, pods and coils at 573 H St, Chula Vista. Open 24 hours. Call (619) 626-6548. 21+ with ID.",
   h1="Vape shop in Chula Vista, open all night.",
@@ -47,9 +47,14 @@ PAGES = [
   sections=[
    ("What we carry", ["Vape kits and pod systems", "Disposable devices", "E-liquid", "Replacement pods and coils", "Batteries and chargers"]),
    ("Not sure which part fits?", "Bring the device, or the old pod or coil, with you. Most trouble comes down to the wrong coil for the device or a battery that no longer holds a charge, and both are easier to sort out with the thing in hand."),
+   ("New device, pod or coil?", "If the battery still charges and the light still comes on, you may only need a new pod or coil, and that costs less than a new device. If it won't charge or won't turn on, bring it in with its cable and we'll help you work out whether it's worth keeping."),
    ("Before you drive over", "Brands and models change often. Call the counter and we'll look at the shelf while you're on the phone."),
+   ("Getting to our Chula Vista vape shop", "We're at 573 H St, across from Chula Vista Center. From I-5 or I-805, take the H Street exit. On the trolley, ride the Blue Line to H Street station and walk a few blocks along H Street. We're also the 24-hour stop for National City, Bonita, Eastlake, Otay Ranch and San Ysidro."),
   ],
-  faqs=[("Which vape brands do you carry?", "Geekvape, Vaporesso, SMOK, Uwell (Caliburn), Voopoo, Lost Vape and Aspire, including pods and coils. Call to check an exact model."),
+  faqs=[("Is there a vape shop open 24 hours in Chula Vista?", "Yes. Chula Vista Smoke & Market at 573 H St is open 24 hours a day, every day, including for vape devices, pods and coils."),
+        ("Which vape brands do you carry?", "Geekvape, Vaporesso, SMOK, Uwell (Caliburn), Voopoo, Lost Vape and Aspire, including pods and coils. Call to check an exact model."),
+        ("Do you carry disposable vapes?", "Yes. The selection changes, so call (619) 626-6548 to ask what's here today."),
+        ("What ID do I need to buy a vape?", "A valid ID showing you're 21 or older. We check every time."),
         ("Can I order vapes online?", "No. Every sale is in person at 573 H St, with ID."),
         ("Can you tell me if a device is in stock?", "Yes. Call (619) 626-6548 at any hour and tell us the brand and model.")]),
  dict(slug="market", name="24-hour convenience store", icon="drink", tile="Cold drinks, iced coffee, chips, candy and groceries, day or night.",
@@ -313,7 +318,7 @@ PAGES = [
   faqs=[("What's a good mild brand to start with?", "Macanudo is widely known as a mild one. Tell us your budget and we'll show you what's in the humidor."), ("Do I need a special lighter?", "A butane torch or wooden matches are best. Fuel lighters can leave a taste.")]),
 ]
 
-RELATED = {'market': ['international-candy', 'energy-drinks-iced-coffee', 'snack-delivery'], 'vape-shop': ['vape-coils-pods', 'why-does-my-vape-taste-burnt'], 'vape-coils-pods': ['why-does-my-vape-taste-burnt', 'vape-shop'], 'why-does-my-vape-taste-burnt': ['vape-coils-pods', 'vape-shop'], 'glass': ['glass-joint-size-guide'], 'glass-joint-size-guide': ['glass'], 'rolling-papers': ['rolling-paper-size-guide'], 'rolling-paper-size-guide': ['rolling-papers'], 'tobacco-cigars': ['first-cigar-guide'], 'first-cigar-guide': ['tobacco-cigars'], 'international-candy': ['market', 'snack-delivery'], 'energy-drinks-iced-coffee': ['market', 'snack-delivery'], 'snack-delivery': ['market', 'international-candy'], 'near-san-ysidro-border': ['market', 'vape-shop'], 'near-gaylord-pacific': ['market', 'tobacco-cigars'], 'national-city': ['market', 'vape-coils-pods'], 'eastlake-otay-ranch': ['market', 'glass']}
+RELATED = {'market': ['international-candy', 'energy-drinks-iced-coffee', 'snack-delivery'], 'vape-shop': ['vape-coils-pods', 'why-does-my-vape-taste-burnt'], 'vape-coils-pods': ['why-does-my-vape-taste-burnt', 'vape-shop'], 'why-does-my-vape-taste-burnt': ['vape-coils-pods', 'vape-shop'], 'glass': ['glass-joint-size-guide'], 'glass-joint-size-guide': ['glass'], 'rolling-papers': ['rolling-paper-size-guide'], 'rolling-paper-size-guide': ['rolling-papers'], 'tobacco-cigars': ['first-cigar-guide'], 'first-cigar-guide': ['tobacco-cigars'], 'international-candy': ['market', 'snack-delivery'], 'energy-drinks-iced-coffee': ['market', 'snack-delivery'], 'snack-delivery': ['market', 'international-candy'], 'near-san-ysidro-border': ['market', 'vape-shop'], 'near-gaylord-pacific': ['market', 'vape-shop', 'tobacco-cigars'], 'national-city': ['market', 'vape-shop', 'vape-coils-pods'], 'eastlake-otay-ranch': ['market', 'vape-shop', 'glass']}
 
 HOME_FAQ = [
  ("Is there a smoke shop open 24 hours in Chula Vista?", "Yes. Chula Vista Smoke & Market is open 24 hours a day, every day, at 573 H St, Chula Vista, CA 91910."),
